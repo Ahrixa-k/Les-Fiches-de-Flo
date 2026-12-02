@@ -4,14 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Les Fiches de Ahrixa</title>
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts : Cinzel, Plus Jakarta Sans, JetBrains Mono, Caveat -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Charge automatiquement fiches.js s'il est présent à la racine du dépôt GitHub -->
-  <script src="./fiches.js" onerror="window.__NO_EXTERNAL_FICHES = true"></script>
   <style>
     :root {
       --bg-cosmic: #060611;
@@ -101,16 +99,15 @@
       transition: opacity 0.6s ease;
     }
 
-    /* Hallucination / Migraine de Victor */
-    @keyframes migraineFlash {
-      0%, 100% { opacity: 0; }
-      20% { opacity: 0.72; }
-      40% { opacity: 0.1; }
-      65% { opacity: 0.65; }
-      85% { opacity: 0.15; }
-    }
-    .migraine-overlay {
-      animation: migraineFlash 0.45s ease-in-out 3;
+    /* Spotlight sombre d'Eden Karsen (le site s'assombrit sauf la carte d'Eden) */
+    #eden-spotlight-veil {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background: radial-gradient(circle 250px at 50% 50%, rgba(10, 10, 18, 0.05) 0%, rgba(5, 5, 11, 0.94) 100%);
     }
 
     /* Cartes personnages */
@@ -146,14 +143,23 @@
       opacity: 1;
     }
 
-    /* 1. Edward Nova : brume noire étoilée + yeux sans pupilles */
+    /* 1. Edward Nova : brume noire étoilée + bouton soleil qui brille au-dessus de la cécité */
     @keyframes mistFloat {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.75; }
-      50% { transform: translateY(-8px) scale(1.05); opacity: 0.95; }
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.78; }
+      50% { transform: translateY(-6px) scale(1.04); opacity: 0.95; }
+    }
+    @keyframes sunBeaconPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(242, 217, 138, 0.85), 0 0 26px rgba(242, 217, 138, 0.5); }
+      50% { box-shadow: 0 0 22px rgba(242, 217, 138, 1), 0 0 40px rgba(242, 217, 138, 0.85); }
     }
     .fx-edward-mist {
-      background: radial-gradient(circle at 50% 42%, rgba(11, 11, 26, 0.55), rgba(5, 5, 14, 0.92));
+      background: radial-gradient(circle at 50% 42%, rgba(11, 11, 26, 0.58), rgba(5, 5, 14, 0.93));
       animation: mistFloat 4s ease-in-out infinite;
+    }
+    .edward-sun-btn {
+      position: relative;
+      z-index: 35;
+      animation: sunBeaconPulse 2s ease-in-out infinite;
     }
 
     /* 2. Vesper Virevolt : néons chapiteau + vacillement */
@@ -176,85 +182,98 @@
       animation: neonBlink 2.6s infinite;
     }
 
-    /* 3. Iris Virel : fumée cigarette + silhouette qui passe */
-    @keyframes smokeRise {
-      0% { transform: translateY(25px) scale(0.9); opacity: 0; }
-      40% { opacity: 0.65; }
-      100% { transform: translateY(-45px) scale(1.25); opacity: 0; }
+    /* 3. Iris Virel : fumée montant du bas jusqu'au milieu en se dissipant + silhouette familière */
+    @keyframes smokeBottomToMid {
+      0% { transform: translateY(35px) scale(0.85); opacity: 0; }
+      35% { opacity: 0.7; }
+      75% { opacity: 0.35; }
+      100% { transform: translateY(-95px) scale(1.35); opacity: 0; }
     }
-    @keyframes shadowWalk {
-      0% { transform: translateX(-110%); opacity: 0; }
-      25% { opacity: 0.55; }
-      75% { opacity: 0.55; }
-      100% { transform: translateX(220%); opacity: 0; }
+    @keyframes irisShadowWalk {
+      0% { transform: translateX(-120%); opacity: 0; }
+      25% { opacity: 0.45; }
+      75% { opacity: 0.45; }
+      100% { transform: translateX(260%); opacity: 0; }
     }
-    .fx-smoke {
-      animation: smokeRise 4.2s ease-out infinite;
+    .fx-iris-smoke {
+      animation: smokeBottomToMid 3.8s ease-out infinite;
     }
     .fx-iris-shadow {
-      animation: shadowWalk 5.5s ease-in-out infinite;
+      animation: irisShadowWalk 7s ease-in-out infinite;
     }
 
-    /* 4. Véran Aethon : étoile de l'Œil qui pulse */
-    @keyframes eyePulse {
-      0%, 100% { transform: scale(0.95) rotate(0deg); opacity: 0.7; }
-      50% { transform: scale(1.08) rotate(12deg); opacity: 1; }
+    /* 4. Véran Aethon : Symbole de l'Œil de l'Univers (Outer Wilds) qui tourne + glitch résonance */
+    @keyframes outerWildsEyeSpin {
+      0% { transform: rotate(0deg) scale(0.96); }
+      50% { transform: rotate(180deg) scale(1.03); }
+      100% { transform: rotate(360deg) scale(0.96); }
     }
-    .fx-eye-star {
-      transform-origin: center;
-      animation: eyePulse 3s ease-in-out infinite;
+    .fx-ow-eye {
+      transform-origin: 150px 175px;
+      animation: outerWildsEyeSpin 18s linear infinite;
+    }
+    @keyframes veranGlitchJitter {
+      0%, 100% { transform: translate(0, 0) skewX(0deg); }
+      20% { transform: translate(-6px, 2px) skewX(-6deg); }
+      40% { transform: translate(6px, -2px) skewX(5deg); }
+      60% { transform: translate(-4px, -1px) skewX(-3deg); }
+      80% { transform: translate(4px, 2px) skewX(4deg); }
+    }
+    .veran-glitch-fragment {
+      animation: veranGlitchJitter 0.28s infinite;
     }
 
-    /* 5. Victor Veyraud : veines + hallucination dédoublée */
+    /* 5. Victor Veyraud : léger tremblement au contact du curseur + murmures glissants */
     @keyframes whisperSlide {
-      0% { transform: translateX(15%); opacity: 0.12; }
-      50% { transform: translateX(-15%); opacity: 0.34; }
-      100% { transform: translateX(15%); opacity: 0.12; }
+      0% { transform: translateX(18%); opacity: 0.12; }
+      50% { transform: translateX(-18%); opacity: 0.36; }
+      100% { transform: translateX(18%); opacity: 0.12; }
+    }
+    @keyframes victorSubtleTremor {
+      0%, 100% { transform: translateY(-6px) translate(0, 0); }
+      25% { transform: translateY(-6px) translate(-1.5px, 1px); }
+      50% { transform: translateY(-6px) translate(1.5px, -1px); }
+      75% { transform: translateY(-6px) translate(-1px, -0.8px); }
     }
     .fx-whisper {
-      animation: whisperSlide 5s linear infinite;
+      animation: whisperSlide 4.8s linear infinite;
     }
-    .victor-double {
-      box-shadow: -4px 0 0 rgba(139, 15, 26, 0.55), 4px 0 0 rgba(63, 175, 106, 0.45);
-    }
-
-    /* 6. Hector Moretti : poussière dorée */
-    @keyframes dustFloat {
-      0%, 100% { transform: translate(0, 0); opacity: 0.4; }
-      50% { transform: translate(6px, -12px); opacity: 0.95; }
-    }
-    .fx-dust {
-      animation: dustFloat 3.6s ease-in-out infinite;
+    .char-card[data-slug="victor"]:hover,
+    .char-card[data-slug="victor"].touch-active {
+      animation: victorSubtleTremor 0.26s infinite;
     }
 
-    /* 7. Eden Karsen : bordures qui se resserrent */
-    .char-card[data-slug="eden"]:hover .eden-tighten,
-    .char-card[data-slug="eden"].touch-active .eden-tighten {
-      inset: 10px;
-      border-width: 2px;
+    /* 6. Hector Moretti : ampoule qui faiblit en se balançant de gauche à droite dans le noir */
+    @keyframes bulbSwing {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(16deg); }
     }
-    .eden-tighten {
-      position: absolute;
-      inset: 0px;
-      border: 1px solid rgba(232, 160, 191, 0.45);
-      border-radius: 1.1rem;
-      transition: all 0.55s ease;
-      pointer-events: none;
+    @keyframes bulbFalter {
+      0%, 18%, 22%, 55%, 60%, 100% { opacity: 0.92; }
+      20%, 58% { opacity: 0.22; }
+      75% { opacity: 0.55; }
+    }
+    .fx-hector-pendulum {
+      transform-origin: 150px 0px;
+      animation: bulbSwing 3.4s ease-in-out infinite;
+    }
+    .fx-hector-beam {
+      animation: bulbFalter 2.9s infinite;
     }
 
-    /* 8. Flo Kaliz : glitch + tremblement nerveux */
+    /* 8. Flo Kaliz : léger tremblement nerveux + fondu au noir */
     @keyframes nervousShake {
-      0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-1.5px, 1px); }
-      50% { transform: translate(1.5px, -1px); }
-      75% { transform: translate(-1px, -1px); }
+      0%, 100% { transform: translateY(-6px) translate(0, 0); }
+      25% { transform: translateY(-6px) translate(-1.6px, 1px); }
+      50% { transform: translateY(-6px) translate(1.6px, -1px); }
+      75% { transform: translateY(-6px) translate(-1px, -1px); }
     }
     .char-card[data-slug="flo"]:hover,
     .char-card[data-slug="flo"].touch-active {
-      animation: nervousShake 0.35s infinite;
+      animation: nervousShake 0.32s infinite;
     }
 
-    /* 10. Edgar Kaliz : tremblement du lien sur la carte de Flo */
+    /* 10. Edgar Kaliz : tremblement du lien sur la carte de Flo + pluie de billets */
     @keyframes linkTremor {
       0%, 100% { transform: translate(0, 0); }
       25% { transform: translate(-1.5px, 0.8px); }
@@ -265,62 +284,45 @@
       display: inline-block;
       animation: linkTremor 0.25s infinite;
     }
-
-    /* 11. Aris Karsen : porte-clés canard & licorne qui se balancent */
-    @keyframes keychainSwing {
-      0%, 100% { transform: rotate(-9deg); }
-      50% { transform: rotate(9deg); }
+    @keyframes billLeafFall {
+      0% { transform: translateY(-35px) translateX(-10px) rotate(-18deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      50% { transform: translateY(155px) translateX(14px) rotate(22deg); }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(350px) translateX(-12px) rotate(-25deg); opacity: 0; }
     }
-    .fx-keychain {
-      transform-origin: top center;
-      animation: keychainSwing 2.1s ease-in-out infinite;
-    }
-
-    /* 12. Adrian Faucher : barres de caviardage qui se lèvent */
-    .censor-bar {
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
-    .char-card[data-slug="adrian"]:hover .censor-bar,
-    .char-card[data-slug="adrian"].touch-active .censor-bar {
-      transform: translateY(-100%) scaleY(0.15);
-      opacity: 0.2;
+    .fx-bill-leaf {
+      animation: billLeafFall 4.2s ease-in-out infinite;
     }
 
-    /* 13. Emil Milaro : braises qui descendent */
+    /* 11. Aris Karsen : uniquement des paillettes qui brillent */
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.15; }
+      50% { transform: scale(1.25) rotate(45deg); opacity: 1; }
+    }
+    .fx-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleTwinkle 1.8s ease-in-out infinite;
+    }
+
+    /* 12. Adrian Faucher : masque de verre teinté qui glisse + tampon CONFIDENTIEL d'un bout à l'autre */
+    @keyframes glassMaskSlide {
+      0% { transform: translateX(-105%); }
+      100% { transform: translateX(0%); }
+    }
+    .char-card[data-slug="adrian"]:hover .adrian-glass-mask,
+    .char-card[data-slug="adrian"].touch-active .adrian-glass-mask {
+      animation: glassMaskSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 13. Emil Milaro : braises qui descendent + chauffe-mains */
     @keyframes emberFall {
       0% { transform: translateY(-10px) scale(1); opacity: 0.95; }
       100% { transform: translateY(45px) scale(0.3); opacity: 0; }
     }
     .fx-ember {
       animation: emberFall 2.8s ease-in infinite;
-    }
-
-    /* Tooltip médiéval Hector */
-    .medieval-word {
-      border-bottom: 1px dashed #c8923a;
-      color: #f2c879;
-      cursor: help;
-      position: relative;
-    }
-    .medieval-word:hover::after,
-    .medieval-word:focus::after {
-      content: attr(data-gloss);
-      position: absolute;
-      bottom: 130%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e1510;
-      color: #f6e3ba;
-      border: 1px solid #c8923a;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      line-height: 1.35;
-      white-space: normal;
-      width: max-content;
-      max-width: 230px;
-      z-index: 60;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
     }
 
     /* Animation barres égaliseur audio */
@@ -341,32 +343,45 @@
   <!-- Voile fatigue chronique d'Emil -->
   <div id="fatigue-veil"></div>
 
-  <!-- Overlay migraine Victor -->
-  <div id="migraine-flash" class="fixed inset-0 bg-white pointer-events-none z-[120] opacity-0"></div>
-
-  <!-- Overlay Alerte Électromagnétique Véran -->
-  <div id="veran-alert-overlay" class="fixed inset-0 z-[115] hidden items-center justify-center bg-[#060918]/90 backdrop-blur-md p-6">
-    <div class="max-w-md w-full border-2 border-[#4F7DFF] bg-[#0D0D0D] rounded-2xl p-6 text-center shadow-[0_0_50px_rgba(79,125,255,0.45)]">
-      <div class="font-mono-code text-xs tracking-widest text-[#4F7DFF] uppercase mb-2 animate-pulse">Interférence détectée</div>
-      <h3 class="font-display text-xl font-bold text-[#C9A24B] mb-3">FRÉQUENCE ÉLECTROMAGNÉTIQUE</h3>
-      <p class="text-sm text-slate-300 mb-4">Résonance mémorielle en cours de stabilisation. Les archives de l'Œil saturent le signal.</p>
-      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-        <div id="veran-alert-bar" class="h-full bg-gradient-to-r from-[#4F7DFF] to-[#C9A24B] w-0 transition-all duration-100"></div>
-      </div>
-    </div>
-  </div>
+  <!-- Spotlight sombre d'Eden Karsen -->
+  <div id="eden-spotlight-veil"></div>
 
   <!-- Overlay SVG fil lumineux Edward <-> Sirius -->
   <svg id="constellation-tether" class="fixed inset-0 w-full h-full pointer-events-none z-[15] hidden md:block">
     <defs>
       <linearGradient id="novaSiriusGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#F2D98A" stop-opacity="0.85" />
-        <stop offset="50%" stop-color="#9BC2FF" stop-opacity="0.6" />
-        <stop offset="100%" stop-color="#2F6BFF" stop-opacity="0.85" />
+        <stop offset="50%" stop-color="#9BC2FF" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#C9D1E3" stop-opacity="0.85" />
       </linearGradient>
     </defs>
-    <path id="tether-path" d="" fill="none" stroke="url(#novaSiriusGrad)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0" class="transition-opacity duration-500" />
+    <path id="tether-path" d="" fill="none" stroke="url(#novaSiriusGrad)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0" class="transition-opacity duration-500" />
   </svg>
+
+  <!-- Écran noir "Vous avez péri" de Victor Veyraud -->
+  <div id="victor-death-overlay" class="fixed inset-0 z-[140] hidden items-center justify-center bg-black p-6 transition-opacity duration-700 opacity-0">
+    <div class="text-center max-w-md space-y-3">
+      <p class="font-display text-2xl sm:text-3xl font-bold text-[#8B0F1A] tracking-wide">
+        Vous avez péri.
+      </p>
+      <p class="text-sm sm:text-base text-[#EDE8E4]/90 italic">
+        Victor a apprécié le repas.
+      </p>
+    </div>
+  </div>
+
+  <!-- Overlay Résonance Mémorielle & Alerte Électromagnétique Véran -->
+  <div id="veran-alert-overlay" class="fixed inset-0 z-[115] hidden items-center justify-center bg-[#060918]/92 backdrop-blur-md p-6 overflow-hidden">
+    <div id="veran-glitch-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="relative z-10 max-w-md w-full border-2 border-[#4F7DFF] bg-[#0D0D0D]/95 rounded-2xl p-6 text-center shadow-[0_0_50px_rgba(79,125,255,0.45)]">
+      <div class="font-mono-code text-xs tracking-widest text-[#4F7DFF] uppercase mb-2 animate-pulse">Interférence détectée</div>
+      <h3 class="font-display text-xl font-bold text-[#C9A24B] mb-3">FRÉQUENCE ÉLECTROMAGNÉTIQUE</h3>
+      <p id="veran-fragment-focus" class="font-mono-code text-xs text-amber-200/90 bg-white/5 border border-[#C9A24B]/30 rounded-xl p-3 mb-4 leading-relaxed"></p>
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div id="veran-alert-bar" class="h-full bg-gradient-to-r from-[#4F7DFF] to-[#C9A24B] w-0 transition-all duration-100"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- CONTENEUR PRINCIPAL -->
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32">
@@ -379,7 +394,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <!-- Bouton réveil fatigue Emil (visible seulement si fatigue active) -->
+          <!-- Bouton réveil fatigue Emil -->
           <button id="wake-up-btn" onclick="resetFatigue()" class="hidden items-center gap-1.5 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 px-3 py-1.5 rounded-full transition">
             <span>☕</span>
             <span>Secouer la fatigue</span>
@@ -559,9 +574,7 @@
 
   <!-- LECTEUR AUDIO RÉTRACTABLE EN BAS D'ÉCRAN -->
   <div id="audio-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] w-[94%] max-w-xl hidden transition-all duration-300">
-    <!-- Version déployée -->
     <div id="audio-expanded" class="rounded-2xl border border-white/15 bg-[#0c0d1c]/95 backdrop-blur-xl px-4 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.75)]">
-      <!-- Poignée tactile glissement vers le bas -->
       <div class="w-10 h-1 bg-white/25 rounded-full mx-auto mb-2 sm:hidden"></div>
       <div class="flex items-center gap-3">
         <button id="audio-play-btn" onclick="toggleAudioPlay()" class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-slate-950 shrink-0 transition hover:scale-105" style="background:#F2D98A;">
@@ -619,8 +632,7 @@
           linkedSlugs: ["sirius"],
           sections: [
             { title: "Identité & Nature", content: "Une ancienne lumière arrachée à la voûte céleste, contrainte d'habiter une enveloppe humaine fragile. Sous l'apparente douceur dorée de son regard se cache une brume noire constellée d'étoiles." },
-            { title: "Malédiction & Pouvoirs", content: "Plus il puise dans sa nature originelle, plus sa vue humaine s'efface dans un voile grisâtre. Sa résonance gravite irrésistiblement autour de Sirius Corvus, comme deux astres liés par une orbite invisible." },
-            { title: "Notes & Liens", content: "Fil stellaire relié à Sirius Corvus. Lorsque l'obscurité gagne trop de terrain, seule une étincelle solaire lui rend ses couleurs." }
+            { title: "Malédiction & Pouvoirs", content: "Plus il puise dans sa nature originelle, plus sa vue humaine s'efface dans un voile grisâtre. Un fil lumineux discret le relie à Sirius Corvus. Lorsque l'obscurité gagne trop de terrain, seule une étincelle solaire lui rend ses couleurs." }
           ]
         },
         {
@@ -636,7 +648,7 @@
           customAudio: "",
           linkedSlugs: [],
           sections: [
-            { title: "Identité & Allure", content: "Silhouette électrique sous les néons d'un chapiteau oublié. Toujours perché sur un câble d'acier tendu au-dessus du vide, Vesper manie le grappin avec une grâce insolente et un sourire aux canines acérées." },
+            { title: "Identité & Allure", content: "Silhouette électrique sous les néons d'un chapiteau oublié. Toujours perché sur un câble d'acier tendu au-dessus du vide, Vesper manie le grappin avec une grâce insolente." },
             { title: "Tempérament", content: "Joueur, imprévisible, allergique à l'immobilité. Il transforme chaque toit et chaque ruelle en piste de cirque nocturne, mais gare à celui qui fait brusquement trembler son fil." }
           ]
         },
@@ -653,8 +665,8 @@
           customAudio: "",
           linkedSlugs: [],
           sections: [
-            { title: "Identité & Couverture", content: "Trench beige usé par la pluie, lunettes rondes embuées par la fumée de cigarette et les lumières floues des vitrines. Officiellement citoyenne ordinaire de Sabaron, officieusement coursière de secrets." },
-            { title: "L'Ombre du Passé", content: "Elle conserve sur elle sa carte d'identité nationale de Sabaron annotée en code. Derrière chaque vitre, elle croit parfois apercevoir la silhouette de la personne disparue qu'elle cherche encore." }
+            { title: "Identité & Couverture", content: "Trench beige usé par la pluie, lunettes rondes et volutes de fumée qui s'élèvent lentement dans l'air froid. Officiellement citoyenne ordinaire de Sabaron, officieusement coursière de secrets." },
+            { title: "L'Ombre du Passé", content: "Elle conserve sur elle sa carte d'identité nationale de Sabaron annotée en code, gardant intacte la trace d'une personne disparue qu'elle cherche encore." }
           ]
         },
         {
@@ -670,8 +682,8 @@
           customAudio: "",
           linkedSlugs: [],
           sections: [
-            { title: "Rôle & Sanctuaire", content: "Gardien des strates oubliées au sein de l'Œil. Autour de lui flottent des filaments luminescents et les échos d'ondes de fréquence que seuls les initiés perçoivent." },
-            { title: "Résonance Mémorielle", content: "En contre-jour se dessine parfois l'ombre d'immenses bois de cerf. Toucher ses archives déclenche des interférences électromagnétiques et libère des fragments de souvenirs brisés." }
+            { title: "Rôle & Sanctuaire", content: "Gardien des strates oubliées au sein de l'Œil. Autour de lui gravitent des constellations silencieuses et le symbole ancien qui tourne au cœur de ses recherches." },
+            { title: "Résonance Mémorielle", content: "Toucher ses archives déclenche une résonance mémorielle imprévisible, superposant des fragments d'échos brisés et saturant les fréquences électromagnétiques." }
           ]
         },
         {
@@ -688,8 +700,8 @@
           customAudio: "",
           linkedSlugs: [],
           sections: [
-            { title: "Avertissement & État", content: "Dossier sensible comportant des thématiques de gore, de chaînes, d'hallucinations et de troubles psychiques sévères. Ses pupilles vertes (#3FAF6A) percent l'obscurité comme une fièvre impossible à apaiser." },
-            { title: "La Faim", content: "Des murmures glissent le long des murs dès que son pouls s'accélère. La lumière vive lui déclenche d'atroces migraines où la réalité se dédouble." }
+            { title: "Avertissement & État", content: "Dossier sensible comportant des thématiques de gore, d'hallucinations et de troubles psychiques sévères. Ses pupilles vertes (#3FAF6A) percent l'obscurité comme une fièvre impossible à apaiser." },
+            { title: "La Faim", content: "Des murmures glissent le long des murs dès que son pouls s'accélère. Mieux vaut ne jamais accepter son invitation à dîner." }
           ]
         },
         {
@@ -705,8 +717,8 @@
           customAudio: "",
           linkedSlugs: ["flo"],
           sections: [
-            { title: "Le Pilier de l'Atelier", content: "Sous la lueur chaude d'une vieille ampoule en laiton et la poussière dorée des parchemins, Hector veille sur [[Les Courriers]]. Sa parole pèse autant que le cuir épais de son tablier." },
-            { title: "Franc-parler d'Antan", content: "Il garde une manière bien à lui de jurer comme au temps jadis, traitant les imprudents de [[ribaud]] ou de [[musard]] avant de leur recoudre leurs plaies. Il veille de loin sur Flo Kaliz." }
+            { title: "Le Pilier de l'Atelier", content: "Sous le faisceau vacillant d'une ampoule d'atelier qui se balance dans la pénombre, Hector veille sur [[Les Courriers]]. Sa parole pèse autant que le cuir épais de son tablier." },
+            { title: "Veille Silencieuse", content: "Pragmatique, bourru mais fidèle au poste, il garde toujours un œil attentif sur les déplacements de Flo Kaliz." }
           ]
         },
         {
@@ -722,8 +734,8 @@
           customAudio: "",
           linkedSlugs: ["flo", "aris"],
           sections: [
-            { title: "Séduction & Emprise", content: "Un sourire de sucre rose qui dissimule un venin lent et méthodique. Eden tisse ses chaînes avec une patience redoutable, resserrant son étau sans jamais hausser la voix." },
-            { title: "Obsession & Famille", content: "Son ombre plane en permanence dans le sillage de Flo Kaliz, qu'il surveille de près. Grand frère d'Aris Karsen, il laisse derrière lui un parfum doux-amer difficile à oublier." }
+            { title: "Séduction & Emprise", content: "Un sourire de sucre rose qui dissimule un venin lent et méthodique. Eden attire toute la lumière sur lui en plongeant le reste du monde dans l'ombre." },
+            { title: "Obsession & Famille", content: "Il garde une attention constante sur Flo Kaliz, qu'il surveille de près. Grand frère d'Aris Karsen, il laisse derrière lui un parfum doux-amer difficile à oublier." }
           ]
         },
         {
@@ -732,14 +744,14 @@
           fullSlug: "flo-kaliz",
           name: "Flo Kaliz",
           subtitle: "Ombre insaisissable",
-          badge: "Fugitif · Courrier",
+          badge: "Courrier",
           tw: false,
           palette: { primary: "#8E1B2B", secondary: "#2E8B6A", bg: "#0F0F12" },
           customImage: "",
           customAudio: "",
           linkedSlugs: ["hector", "eden", "edgar"],
           sections: [
-            { title: "Identités Multiples", content: "Toujours prêt à filer par la première issue de secours, masque noir sur le visage et faux papiers en poche. Les écrans holographiques des patrouilles n'attrapent jamais que son reflet." },
+            { title: "Discrétion & Réflexes", content: "Toujours sur le qui-vive, prêt à fondre dans l'obscurité si un regard s'attarde trop longtemps sur lui." },
             { title: "Équipement & Entourage", content: "Il garde un pistolet souvent déchargé pour bluffer les curieux. Lié aux Courriers d'Hector Moretti, hanté par l'ombre d'Eden Karsen, et rattrapé par le nom d'Edgar Kaliz." }
           ]
         },
@@ -749,15 +761,15 @@
           fullSlug: "sirius-corvus",
           name: "Sirius Corvus",
           subtitle: "Ordre, puis doute",
-          badge: "Gravité & Orbite",
+          badge: "Gravité & Étoiles",
           tw: false,
           palette: { primary: "#C9D1E3", secondary: "#2F6BFF", bg: "#0C1020" },
           customImage: "",
           customAudio: "",
           linkedSlugs: ["edward"],
           sections: [
-            { title: "Dualité & Gravité", content: "Une présence dense qui courbe l'espace autour de lui. Ses anneaux orbitaux tournent avec une rigueur glaciale jusqu'au moment où le doute fait virer son iris argenté vers un bleu électrique profond." },
-            { title: "Polarité & Résonance", content: "Capable de basculer entre silhouette masculine et féminine selon sa polarité astrale. Sa carte répond à l'attraction magnétique d'Edward Nova." }
+            { title: "Gravité & Silence", content: "Une présence dense qui alourdit l'air autour de lui. Sous son regard, les étoiles s'éteignent lentement l'une après l'autre jusqu'à ne laisser qu'un vide d'encre." },
+            { title: "Ordre et Doute", content: "Longtemps guidé par une discipline inflexible, il laisse désormais le doute fissurer ses certitudes." }
           ]
         },
         {
@@ -774,7 +786,7 @@
           customAudio: "",
           linkedSlugs: ["flo"],
           sections: [
-            { title: "Empire & Froideur", content: "Derrière les vitres fumées des tours d'affaires, entre courbes boursières et brevets verrouillés, Edgar règne en prédateur silencieux entouré de ses gardes du corps." },
+            { title: "Empire & Froideur", content: "Derrière les vitres fumées des tours d'affaires, Edgar règne en prédateur silencieux entouré de ses gardes du corps." },
             { title: "Emprise Familiale", content: "Un regard d'acier et d'or terni qui glace le sang. Son simple nom suffit à faire trembler la main de Flo Kaliz." }
           ]
         },
@@ -791,8 +803,8 @@
           customAudio: "",
           linkedSlugs: ["eden"],
           sections: [
-            { title: "Contraste Assumé", content: "Gilet en kevlar noir, taser crépitant à la ceinture, bubble tea rose à la main et porte-clés canard jaune et licorne accrochés à son équipement tactique." },
-            { title: "Carnet & Fratrie", content: "Adore griffonner des surnoms improbables dans son carnet coloré et dégainer son spray calmant quand la tension monte trop vite. Petit frère d'Eden Karsen." }
+            { title: "Contraste Assumé", content: "Gilet en kevlar noir, taser à la ceinture et goût prononcé pour tout ce qui brille et adoucit les journées difficiles." },
+            { title: "Carnet & Fratrie", content: "Adore griffonner des surnoms improbables au stylo coloré dans son carnet et dégainer son spray calmant quand la tension monte trop vite. Petit frère d'Eden Karsen." }
           ]
         },
         {
@@ -813,7 +825,7 @@
             summary: "Employé discret affecté à la maintenance nocturne, au nettoyage des couloirs et à la gestion des stocks de produits d'entretien. Aucun antécédent notable signalé aux ressources humaines."
           },
           sections: [
-            { title: "Accréditation Réelle", content: "Sous sa couverture d'agent d'entretien polyvalent se cache un opérateur de terrain au masque de verre teinté. Chaque ligne de son parcours officiel est protégée par caviardage." },
+            { title: "Accréditation Réelle", content: "Sous sa couverture d'agent d'entretien polyvalent se cache un opérateur de terrain au masque de verre teinté. Chaque ligne de son parcours officiel est protégée par le sceau confidentiel." },
             { title: "Mission d'Infiltration", content: "Objectif principal, commanditaires et chronologie de l'opération : [DONNÉES EFFACÉES] — toute tentative de restauration est bloquée au niveau noyau." }
           ]
         },
@@ -830,7 +842,7 @@
           customAudio: "",
           linkedSlugs: [],
           sections: [
-            { title: "Allure & Cicatrice", content: "Manteau vert-noir usé, buée froide au coin des lèvres et une cicatrice diagonale qui luit d'une faible lueur ambrée quand la nuit tombe." },
+            { title: "Allure & Manteau", content: "Manteau vert-noir usé et chaleur discrète qui émane de ses paumes quand la nuit rafraîchit." },
             { title: "Capacité & Fatigue", content: "Sa flamme intérieure tient plus de la braise fatiguée que de l'incendie. Parfait pour réchauffer ses mains gelées, totalement inutile en duel, surtout quand sa fatigue chronique lui ferme les yeux." }
           ]
         }
@@ -838,30 +850,66 @@
     };
 
     // =========================================================================
-    // 2. CHARGEMENT ET FUSION DES DONNÉES (fiches.js > localStorage > défaut)
+    // 2. CHARGEMENT SÉCURISÉ (Sans script bloquant ni erreur sandbox)
     // =========================================================================
-    const STORAGE_KEY = "ahrixa_portal_data_v1";
+    const STORAGE_KEY = "ahrixa_portal_data_v2";
     let siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
 
-    function loadInitialData() {
-      if (window.AHRIXA_DATA && Array.isArray(window.AHRIXA_DATA.characters)) {
-        siteData = window.AHRIXA_DATA;
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
       }
-      const savedLocal = localStorage.getItem(STORAGE_KEY);
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {}
+    }
+
+    function safeStorageRemove(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    function loadInitialData() {
+      const savedLocal = safeStorageGet(STORAGE_KEY);
       if (savedLocal) {
         try {
           const parsed = JSON.parse(savedLocal);
-          if (parsed && Array.isArray(parsed.characters)) {
+          if (parsed && Array.isArray(parsed.characters) && parsed.characters.length > 0) {
             siteData = parsed;
           }
-        } catch (e) {
-          console.warn("Lecture localStorage ignorée :", e);
+        } catch (e) {}
+      }
+    }
+
+    async function tryLoadExternalFichesJs() {
+      try {
+        const res = await fetch("./fiches.js", { cache: "no-store" });
+        if (!res.ok) return;
+        const code = await res.text();
+        if (!code || code.trim().startsWith("<")) return;
+        const sandboxWin = {};
+        const fn = new Function("window", code);
+        fn(sandboxWin);
+        if (sandboxWin.AHRIXA_DATA && Array.isArray(sandboxWin.AHRIXA_DATA.characters)) {
+          const localOverride = safeStorageGet(STORAGE_KEY);
+          if (!localOverride) {
+            siteData = sandboxWin.AHRIXA_DATA;
+            renderGrid();
+          }
         }
+      } catch (e) {
+        // fiches.js absent à la racine : comportement normal par défaut
       }
     }
 
     function saveToLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(siteData));
     }
 
     // =========================================================================
@@ -875,18 +923,28 @@
     const secretState = {
       edwardBlindness: 0,
       edwardBlindTimer: null,
+      edwardRecoverTimer: null,
       vesperLastX: null,
       vesperLastTime: 0,
-      siriusFeminine: false,
+      veranVisitCounter: 0,
       adrianDeclassified: false,
-      floAliasIndex: 0,
       floHoverTimer: null,
+      floRecoverTimer: null,
+      siriusStarTimer: null,
+      siriusRecoverTimer: null,
       emilFatigueLevel: 0,
       emilFatigueTimer: null,
-      edenDodgeCount: 0
+      edenWorryTimer: null
     };
 
-    const FLO_ALIASES = ["Flo Kaliz", "Félix Kael", "Florian Vane", "F. K. (Dossier #08)"];
+    const VERAN_MEMORY_FRAGMENTS = [
+      "« ...les coordonnées de l'Œil précèdent l'effondrement du premier cycle... »",
+      "« FRAGMENT #04-B : Ne regarde pas la pupille centrale quand le signal s'inverse. »",
+      "« ...trois archives manquantes... la mémoire du veilleur se réécrit à chaque boucle... »",
+      "« ECHO_ERR // Ce souvenir n'appartient pas encore à cette ligne temporelle. »",
+      "« ...le bois du sanctuaire résonne à 432 Hz avant la coupure totale... »"
+    ];
+
     const ARIS_NICKNAMES = [
       "Mon Petit Loukoum Tactique",
       "Chaton en Kevlar",
@@ -894,16 +952,12 @@
       "Guimauve Blindée",
       "Choupinet de Combat"
     ];
+
     const FLO_GUN_QUOTES = [
       "« Clic. Chargeur vide. Tu t'attendais à quoi ? »",
       "« Clic. Même pas une balle à blanc, dommage. »",
       "« Clic. C'est juste pour le style, génie. »"
     ];
-    const MEDIEVAL_GLOSSARY = {
-      "Les Courriers": "Guilde clandestine de messagers et passeurs d'ombres dirigée d'une main de fer par Hector.",
-      "ribaud": "Terme médiéval désignant un vaurien, un rôdeur ou un mauvais garçon sans foi ni loi.",
-      "musard": "Celui qui flâne et perd son temps au lieu de veiller au grain."
-    };
 
     // =========================================================================
     // 4. UTILITAIRES : CONTRASTE LUMINANCE, LIENS HTTPS, RÉSOLUTION RACINE GITHUB
@@ -928,7 +982,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Transforme automatiquement tous les liens https:// en liens cliquables + tooltips médiévaux + mentions personnages
     function formatRichText(rawText, char) {
       let safe = escapeHtml(rawText);
 
@@ -937,21 +990,16 @@
         return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="underline decoration-dotted underline-offset-4 font-semibold hover:opacity-80 break-all" style="color:${char.palette.primary}">${url} ↗</a>`;
       });
 
-      // 2. Dialecte médiéval d'Hector [[mot]]
+      // 2. Lien « Les Courriers » d'Hector vers Flo Kaliz
       if (char.slug === "hector") {
-        safe = safe.replace(/\[\[(.*?)\]\]/g, (_, word) => {
-          const gloss = MEDIEVAL_GLOSSARY[word] || "Expression ancienne de l'atelier d'Hector.";
-          if (word === "Les Courriers") {
-            return `<button type="button" onclick="jumpToCharacter('flo')" class="medieval-word font-semibold" data-gloss="${escapeHtml(gloss)} · Cliquer pour voir Flo">${word}</button>`;
-          }
-          return `<span tabindex="0" class="medieval-word font-semibold" data-gloss="${escapeHtml(gloss)}">${word}</span>`;
+        safe = safe.replace(/\[\[Les Courriers\]\]/g, () => {
+          return `<button type="button" onclick="jumpToCharacter('flo')" class="underline decoration-solid underline-offset-4 font-bold hover:opacity-80 transition" style="color:${char.palette.primary}">Les Courriers ↗</button>`;
         });
       }
 
       // 3. Liens interactifs entre personnages dans le texte
       const nameTriggers = [
         { pattern: /\bSirius Corvus\b/g, target: "sirius", label: "Sirius Corvus" },
-        { pattern: /\bEdward Nova\b/g, target: "edward", label: "Edward Nova" },
         { pattern: /\bHector Moretti\b/g, target: "hector", label: "Hector Moretti" },
         { pattern: /\bEden Karsen\b/g, target: "eden", label: "Eden Karsen" },
         { pattern: /\bAris Karsen\b/g, target: "aris", label: "Aris Karsen" },
@@ -973,7 +1021,6 @@
       return safe.replace(/\n/g, "<br>");
     }
 
-    // Génère un emblème SVG sur mesure si l'image prenom.png / .jpg / .webp n'est pas encore sur le dépôt
     function buildFallbackSvgDataUrl(char) {
       const p = char.palette.primary || "#F2D98A";
       const s = char.palette.secondary || "#2B2D5B";
@@ -997,7 +1044,6 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    // Cherche automatiquement prenom.png, prenom.jpg, prenom.webp à la racine du dépôt GitHub
     function attachRootImage(imgEl, char) {
       const candidates = [];
       if (char.customImage && char.customImage.trim()) {
@@ -1036,11 +1082,14 @@
           return `
             <div class="fx-layer fx-edward-mist flex items-center justify-center">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <circle cx="55" cy="70" r="1.8" fill="#F2D98A"/><circle cx="240" cy="60" r="2.2" fill="#F2D98A"/>
-                <circle cx="80" cy="260" r="1.5" fill="#F2D98A"/><circle cx="225" cy="240" r="2" fill="#F2D98A"/>
-                <circle cx="150" cy="45" r="1.4" fill="#fff"/>
-                <ellipse cx="115" cy="155" rx="16" ry="7" fill="#F2D98A" filter="drop-shadow(0 0 10px #F2D98A)"/>
-                <ellipse cx="185" cy="155" rx="16" ry="7" fill="#F2D98A" filter="drop-shadow(0 0 10px #F2D98A)"/>
+                <circle cx="52" cy="68" r="2.2" fill="#F2D98A" filter="drop-shadow(0 0 6px #F2D98A)"/>
+                <circle cx="242" cy="58" r="2.5" fill="#F2D98A" filter="drop-shadow(0 0 6px #F2D98A)"/>
+                <circle cx="88" cy="145" r="1.9" fill="#FFFDF5" filter="drop-shadow(0 0 5px #F2D98A)"/>
+                <circle cx="212" cy="168" r="2.3" fill="#F2D98A" filter="drop-shadow(0 0 7px #F2D98A)"/>
+                <circle cx="152" cy="112" r="2" fill="#F2D98A" filter="drop-shadow(0 0 6px #F2D98A)"/>
+                <circle cx="76" cy="255" r="2.1" fill="#F2D98A" filter="drop-shadow(0 0 6px #F2D98A)"/>
+                <circle cx="228" cy="242" r="2.4" fill="#FFFDF5" filter="drop-shadow(0 0 7px #F2D98A)"/>
+                <circle cx="146" cy="285" r="1.8" fill="#F2D98A"/>
               </svg>
             </div>`;
         case "vesper":
@@ -1051,39 +1100,50 @@
                 <line x1="0" y1="295" x2="300" y2="65" stroke="#FF6FA8" stroke-width="2" opacity="0.85"/>
                 <polygon points="65,80 68,88 76,90 68,93 65,101 62,93 54,90 62,88" fill="#FF6FA8"/>
                 <polygon points="235,120 237,126 243,128 237,130 235,136 233,130 227,128 233,126" fill="#fff"/>
-                <path d="M112 225 Q150 255 188 225" fill="none" stroke="#FF6FA8" stroke-width="3" stroke-linecap="round"/>
-                <polygon points="124,231 129,243 134,233" fill="#fff"/>
-                <polygon points="166,233 171,243 176,231" fill="#fff"/>
+                <polygon points="150,70 152,76 158,78 152,80 150,86 148,80 142,78 148,76" fill="#FF6FA8"/>
               </svg>
             </div>`;
         case "iris":
           return `
             <div class="fx-layer">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <circle cx="55" cy="95" r="18" fill="#C9B79C" opacity="0.22"/>
-                <circle cx="245" cy="115" r="24" fill="#4A5A73" opacity="0.35"/>
-                <circle cx="215" cy="75" r="12" fill="#F2D98A" opacity="0.22"/>
-                <circle cx="118" cy="150" r="22" fill="none" stroke="#C9B79C" stroke-width="2" opacity="0.75"/>
-                <line x1="106" y1="142" x2="122" y2="158" stroke="#fff" stroke-width="2" opacity="0.65"/>
-                <circle cx="182" cy="150" r="22" fill="none" stroke="#C9B79C" stroke-width="2" opacity="0.75"/>
-                <line x1="170" y1="142" x2="186" y2="158" stroke="#fff" stroke-width="2" opacity="0.65"/>
-                <path d="M95 270 Q75 230 105 195 T90 120" fill="none" stroke="#C9B79C" stroke-width="3" opacity="0.55" class="fx-smoke"/>
+                <defs>
+                  <linearGradient id="irisSmokeFade" x1="0%" y1="100%" x2="0%" y2="35%">
+                    <stop offset="0%" stop-color="#C9B79C" stop-opacity="0.68"/>
+                    <stop offset="65%" stop-color="#C9B79C" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#C9B79C" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M95 355 Q72 295 108 245 T92 165" fill="none" stroke="url(#irisSmokeFade)" stroke-width="10" stroke-linecap="round" class="fx-iris-smoke"/>
+                <path d="M155 360 Q180 300 142 250 T162 170" fill="none" stroke="url(#irisSmokeFade)" stroke-width="12" stroke-linecap="round" class="fx-iris-smoke" style="animation-delay:1.1s"/>
+                <path d="M210 355 Q190 305 220 255 T202 175" fill="none" stroke="url(#irisSmokeFade)" stroke-width="9" stroke-linecap="round" class="fx-iris-smoke" style="animation-delay:2.2s"/>
                 <g class="fx-iris-shadow">
-                  <circle cx="40" cy="175" r="16" fill="#0b0c10"/>
-                  <path d="M15 260 Q40 195 65 260 Z" fill="#0b0c10"/>
+                  <circle cx="30" cy="185" r="14" fill="#0d0e11"/>
+                  <path d="M10 265 Q30 205 50 265 Z" fill="#0d0e11"/>
                 </g>
               </svg>
             </div>`;
         case "veran":
           return `
-            <div class="fx-layer">
+            <div class="fx-layer bg-[#05060d]/70">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <path d="M115 110 L90 55 L70 40 M90 55 L105 32 M185 110 L210 55 L230 40 M210 55 L195 32" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
-                <circle cx="150" cy="165" r="55" fill="none" stroke="#4F7DFF" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6"/>
-                <circle cx="150" cy="165" r="85" fill="none" stroke="#4F7DFF" stroke-width="1" opacity="0.4"/>
-                <g class="fx-eye-star">
-                  <polygon points="150,120 158,155 195,165 158,175 150,210 142,175 105,165 142,155" fill="none" stroke="#C9A24B" stroke-width="2"/>
-                  <circle cx="150" cy="165" r="8" fill="#4F7DFF"/>
+                <circle cx="42" cy="52" r="1.5" fill="#fff"/><circle cx="255" cy="48" r="1.8" fill="#C9A24B"/>
+                <circle cx="65" cy="295" r="1.4" fill="#4F7DFF"/><circle cx="240" cy="285" r="1.7" fill="#fff"/>
+                <circle cx="38" cy="175" r="1.3" fill="#C9A24B"/><circle cx="264" cy="182" r="1.5" fill="#4F7DFF"/>
+                <circle cx="115" cy="42" r="1.2" fill="#fff"/><circle cx="195" cy="312" r="1.4" fill="#C9A24B"/>
+                <!-- Symbole de l'Œil de l'Univers (Outer Wilds) -->
+                <g class="fx-ow-eye" stroke="#C9A24B" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="150" cy="175" r="14" stroke-width="2.4"/>
+                  <circle cx="150" cy="175" r="4.5" fill="#4F7DFF" stroke="none"/>
+                  <polyline points="150,161 150,138 144,128 150,112" stroke-width="2.2"/>
+                  <polyline points="150,189 150,212 156,222 150,238" stroke-width="2.2"/>
+                  <polyline points="136,175 113,175 103,169 87,175" stroke-width="2.2"/>
+                  <polyline points="164,175 187,175 197,181 213,175" stroke-width="2.2"/>
+                  <polyline points="140,165 123,148 112,150 102,136" stroke-width="2"/>
+                  <polyline points="160,165 177,148 175,137 189,127" stroke-width="2"/>
+                  <polyline points="140,185 123,202 125,213 111,223" stroke-width="2"/>
+                  <polyline points="160,185 177,202 188,200 198,214" stroke-width="2"/>
+                  <circle cx="150" cy="175" r="68" stroke="#4F7DFF" stroke-width="1.3" stroke-dasharray="3 7"/>
                 </g>
               </svg>
             </div>`;
@@ -1091,100 +1151,113 @@
           return `
             <div class="fx-layer">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <path d="M0 40 L45 75 L70 68 M300 90 L245 120 L225 148 M0 280 L55 245 L88 260 M300 300 L240 265" fill="none" stroke="#8B0F1A" stroke-width="3"/>
-                <line x1="0" y1="20" x2="300" y2="340" stroke="#6b2d22" stroke-width="4" stroke-dasharray="10 6" opacity="0.7"/>
-                <circle cx="122" cy="150" r="5" fill="#3FAF6A" filter="drop-shadow(0 0 8px #3FAF6A)"/>
-                <circle cx="178" cy="150" r="5" fill="#3FAF6A" filter="drop-shadow(0 0 8px #3FAF6A)"/>
-                <text x="15" y="210" fill="#EDE8E4" font-size="11" font-family="monospace" class="fx-whisper">faim... encore... ne regarde pas...</text>
+                <text x="12" y="135" fill="#EDE8E4" font-size="11" font-family="monospace" class="fx-whisper">faim... encore... si faim...</text>
+                <text x="24" y="215" fill="#8B0F1A" font-size="11" font-family="monospace" class="fx-whisper" style="animation-delay:1.5s">approchez... reste à dîner...</text>
+                <text x="18" y="285" fill="#EDE8E4" font-size="10" font-family="monospace" class="fx-whisper" style="animation-delay:2.8s">ça ne s'arrête jamais...</text>
               </svg>
             </div>`;
         case "hector":
           return `
             <div class="fx-layer">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <line x1="150" y1="0" x2="150" y2="45" stroke="#C8923A" stroke-width="2"/>
-                <circle cx="150" cy="58" r="14" fill="#C8923A" opacity="0.85" filter="drop-shadow(0 0 18px #C8923A)"/>
-                <circle cx="85" cy="130" r="2.5" fill="#C8923A" class="fx-dust"/>
-                <circle cx="210" cy="160" r="2" fill="#f2c879" class="fx-dust"/>
-                <circle cx="120" cy="230" r="2.2" fill="#C8923A" class="fx-dust"/>
-                <circle cx="195" cy="250" r="1.8" fill="#f2c879" class="fx-dust"/>
+                <defs>
+                  <radialGradient id="hectorCone" cx="50%" cy="15%" r="80%">
+                    <stop offset="0%" stop-color="#C8923A" stop-opacity="0.52"/>
+                    <stop offset="55%" stop-color="#C8923A" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#050302" stop-opacity="0.96"/>
+                  </radialGradient>
+                </defs>
+                <rect width="300" height="360" fill="rgba(5, 3, 2, 0.88)"/>
+                <g class="fx-hector-pendulum">
+                  <polygon points="150,56 25,360 275,360" fill="url(#hectorCone)" class="fx-hector-beam"/>
+                  <line x1="150" y1="0" x2="150" y2="46" stroke="#C8923A" stroke-width="2.2"/>
+                  <circle cx="150" cy="56" r="11" fill="#F6D08A" class="fx-hector-beam" filter="drop-shadow(0 0 16px #C8923A)"/>
+                </g>
               </svg>
             </div>`;
         case "eden":
-          return `
-            <div class="fx-layer">
-              <div class="eden-tighten"></div>
-              <svg viewBox="0 0 300 360" class="w-full h-full">
-                <path d="M-10 70 Q150 110 310 55" fill="none" stroke="#E8A0BF" stroke-width="2.5" stroke-dasharray="7 5" opacity="0.85"/>
-                <path d="M-10 275 Q150 230 310 290" fill="none" stroke="#5E7F5A" stroke-width="2.5" stroke-dasharray="7 5" opacity="0.85"/>
-                <path d="M122 215 Q150 234 178 215" fill="none" stroke="#E8A0BF" stroke-width="2.5"/>
-                <path d="M148 210 L153 224 L145 236" fill="none" stroke="#5E7F5A" stroke-width="2"/>
-              </svg>
-            </div>`;
+          return ``;
         case "flo":
           return `
-            <div class="fx-layer">
-              <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
-                <span class="font-display text-3xl tracking-widest text-[#E8A0BF] rotate-[-14deg]">EDEN · SURVEILLANCE</span>
-              </div>
-              <svg viewBox="0 0 300 360" class="w-full h-full">
-                <rect x="18" y="28" width="95" height="46" rx="4" fill="rgba(46,139,106,0.16)" stroke="#2E8B6A" stroke-width="1"/>
-                <text x="25" y="47" fill="#2E8B6A" font-size="8" font-family="monospace">PATROUILLE #04</text>
-                <text x="25" y="61" fill="#8E1B2B" font-size="8" font-family="monospace">CIBLE MOBILE</text>
-                <path d="M105 175 Q150 165 195 175 L188 215 Q150 232 112 215 Z" fill="rgba(10,10,14,0.82)" stroke="#2E8B6A" stroke-width="1.5"/>
-              </svg>
-            </div>`;
+            <div class="absolute inset-0 flex items-center justify-center opacity-[0.07] pointer-events-none">
+              <span class="font-display text-2xl tracking-widest text-[#E8A0BF] -rotate-12">EDEN</span>
+            </div>
+            <div class="flo-dark-veil absolute inset-0 bg-black pointer-events-none opacity-0 transition-opacity duration-700 z-20"></div>`;
         case "sirius":
           return `
-            <div class="fx-layer">
+            <div class="fx-layer sirius-sky-layer bg-[#050814]/80 transition-opacity duration-700">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <ellipse cx="150" cy="175" rx="125" ry="42" transform="rotate(-18 150 175)" fill="none" stroke="#C9D1E3" stroke-width="1.5" opacity="0.75"/>
-                <ellipse cx="150" cy="175" rx="105" ry="30" transform="rotate(22 150 175)" fill="none" stroke="#2F6BFF" stroke-width="1.5" opacity="0.85"/>
-                <circle cx="150" cy="145" r="10" fill="#2F6BFF" stroke="#C9D1E3" stroke-width="2" filter="drop-shadow(0 0 10px #2F6BFF)"/>
+                <circle class="sirius-star" cx="45" cy="55" r="2.2" fill="#C9D1E3"/>
+                <circle class="sirius-star" cx="250" cy="65" r="2.4" fill="#2F6BFF"/>
+                <circle class="sirius-star" cx="120" cy="48" r="1.9" fill="#fff"/>
+                <circle class="sirius-star" cx="205" cy="115" r="2.3" fill="#C9D1E3"/>
+                <circle class="sirius-star" cx="72" cy="135" r="2.1" fill="#2F6BFF"/>
+                <circle class="sirius-star" cx="155" cy="95" r="2.5" fill="#fff"/>
+                <circle class="sirius-star" cx="242" cy="195" r="2.2" fill="#C9D1E3"/>
+                <circle class="sirius-star" cx="55" cy="215" r="2" fill="#fff"/>
+                <circle class="sirius-star" cx="145" cy="185" r="2.4" fill="#2F6BFF"/>
+                <circle class="sirius-star" cx="195" cy="255" r="2.1" fill="#C9D1E3"/>
+                <circle class="sirius-star" cx="88" cy="275" r="2.3" fill="#fff"/>
+                <circle class="sirius-star" cx="255" cy="305" r="2" fill="#2F6BFF"/>
+                <circle class="sirius-star" cx="135" cy="315" r="2.2" fill="#C9D1E3"/>
+                <circle class="sirius-star" cx="42" cy="325" r="1.8" fill="#fff"/>
               </svg>
+              <div class="sirius-blackout absolute inset-0 bg-black opacity-0 transition-opacity duration-700"></div>
             </div>`;
         case "edgar":
           return `
             <div class="fx-layer">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <polyline points="15,240 65,215 110,228 165,170 215,182 285,115" fill="none" stroke="#B89B5E" stroke-width="2" opacity="0.65"/>
-                <path d="M195 275 Q215 225 235 235 Q225 258 242 275 Z" fill="#8A939E" opacity="0.65"/>
-                <polygon points="0,0 90,0 30,360 0,360" fill="rgba(255,255,255,0.06)"/>
+                <g class="fx-bill-leaf" style="animation-delay:0s">
+                  <rect x="42" y="0" width="26" height="13" rx="2" fill="#5E7F5A" stroke="#B89B5E" stroke-width="1.2"/>
+                  <circle cx="55" cy="6.5" r="2.5" fill="#B89B5E"/>
+                </g>
+                <g class="fx-bill-leaf" style="animation-delay:0.9s">
+                  <rect x="128" y="0" width="26" height="13" rx="2" fill="#4d6e4a" stroke="#B89B5E" stroke-width="1.2"/>
+                  <circle cx="141" cy="6.5" r="2.5" fill="#B89B5E"/>
+                </g>
+                <g class="fx-bill-leaf" style="animation-delay:1.8s">
+                  <rect x="215" y="0" width="26" height="13" rx="2" fill="#5E7F5A" stroke="#B89B5E" stroke-width="1.2"/>
+                  <circle cx="228" cy="6.5" r="2.5" fill="#B89B5E"/>
+                </g>
+                <g class="fx-bill-leaf" style="animation-delay:2.6s">
+                  <rect x="85" y="0" width="26" height="13" rx="2" fill="#4d6e4a" stroke="#B89B5E" stroke-width="1.2"/>
+                  <circle cx="98" cy="6.5" r="2.5" fill="#B89B5E"/>
+                </g>
+                <g class="fx-bill-leaf" style="animation-delay:3.3s">
+                  <rect x="178" y="0" width="26" height="13" rx="2" fill="#5E7F5A" stroke="#B89B5E" stroke-width="1.2"/>
+                  <circle cx="191" cy="6.5" r="2.5" fill="#B89B5E"/>
+                </g>
               </svg>
             </div>`;
         case "aris":
           return `
             <div class="fx-layer">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <circle cx="52" cy="260" r="8" fill="#1A1A1F" stroke="#FF5FA2" stroke-width="1.5"/>
-                <circle cx="72" cy="235" r="6" fill="#1A1A1F" stroke="#FF5FA2" stroke-width="1.5"/>
-                <circle cx="48" cy="210" r="7" fill="#1A1A1F" stroke="#FF5FA2" stroke-width="1.5"/>
-                <polyline points="220,75 238,95 224,105 246,130" fill="none" stroke="#60a5fa" stroke-width="2.5" filter="drop-shadow(0 0 6px #60a5fa)"/>
-                <g class="fx-keychain">
-                  <circle cx="242" cy="245" r="12" fill="#facc15"/>
-                  <polygon points="252,243 261,246 252,249" fill="#f97316"/>
-                  <circle cx="268" cy="265" r="11" fill="#FF5FA2"/>
-                  <polygon points="268,246 264,256 272,256" fill="#fde047"/>
-                </g>
+                <polygon class="fx-sparkle" style="animation-delay:0s" points="65,70 69,82 81,86 69,90 65,102 61,90 49,86 61,82" fill="#FF5FA2"/>
+                <polygon class="fx-sparkle" style="animation-delay:0.4s" points="230,90 233,100 243,103 233,106 230,116 227,106 217,103 227,100" fill="#FFF"/>
+                <polygon class="fx-sparkle" style="animation-delay:0.8s" points="145,135 149,147 161,151 149,155 145,167 141,155 129,151 141,147" fill="#FF9ECE"/>
+                <polygon class="fx-sparkle" style="animation-delay:1.2s" points="80,225 84,237 96,241 84,245 80,257 76,245 64,241 76,237" fill="#FFF"/>
+                <polygon class="fx-sparkle" style="animation-delay:0.6s" points="225,240 229,252 241,256 229,260 225,272 221,260 209,256 221,252" fill="#FF5FA2"/>
+                <polygon class="fx-sparkle" style="animation-delay:1.5s" points="155,280 158,289 167,292 158,295 155,304 152,295 143,292 152,289" fill="#FF9ECE"/>
               </svg>
             </div>`;
         case "adrian":
           return `
-            <div class="fx-layer">
-              <div class="absolute top-6 right-4 border-2 border-[#7A1F1F] text-[#7A1F1F] bg-black/75 px-2.5 py-1 font-mono-code text-xs font-bold tracking-widest rotate-12">
+            <div class="fx-layer flex items-center justify-center">
+              <div class="adrian-glass-mask absolute inset-0 bg-gradient-to-br from-[#1b1b1f]/85 via-[#0e0e10]/90 to-[#2b2b2b]/85 backdrop-blur-md"></div>
+              <div class="relative z-10 w-[135%] py-4 bg-[#0E0E10]/95 border-y-4 border-[#7A1F1F] text-[#7A1F1F] text-center font-mono-code text-2xl sm:text-3xl font-black tracking-[0.28em] -rotate-[28deg] shadow-2xl">
                 CONFIDENTIEL
               </div>
-              <div class="censor-bar absolute left-6 right-6 top-1/2 h-4 bg-black border border-white/10"></div>
-              <div class="censor-bar absolute left-10 right-10 top-[58%] h-4 bg-black border border-white/10"></div>
             </div>`;
         case "emil":
           return `
-            <div class="fx-layer">
+            <div class="fx-layer" style="background: radial-gradient(circle at 50% 60%, rgba(217,130,43,0.18), transparent 70%);">
               <svg viewBox="0 0 300 360" class="w-full h-full">
-                <line x1="125" y1="130" x2="175" y2="178" stroke="#D9822B" stroke-width="3" stroke-linecap="round" filter="drop-shadow(0 0 8px #D9822B)"/>
                 <circle cx="95" cy="120" r="3" fill="#D9822B" class="fx-ember"/>
-                <circle cx="195" cy="145" r="2.5" fill="#f59e0b" class="fx-ember"/>
-                <circle cx="145" cy="210" r="2.8" fill="#D9822B" class="fx-ember"/>
+                <circle cx="195" cy="145" r="2.5" fill="#f59e0b" class="fx-ember" style="animation-delay:0.8s"/>
+                <circle cx="145" cy="210" r="2.8" fill="#D9822B" class="fx-ember" style="animation-delay:1.6s"/>
+                <circle cx="115" cy="245" r="2.2" fill="#f59e0b" class="fx-ember" style="animation-delay:2.1s"/>
               </svg>
             </div>`;
         default:
@@ -1232,22 +1305,17 @@
 
       filtered.forEach(({ char, originalIndex }) => {
         const card = document.createElement("article");
-        card.className = `char-card group border flex flex-col justify-between shadow-xl ${char.slug === "victor" ? "victor-double" : ""}`;
+        card.className = "char-card group border flex flex-col justify-between shadow-xl";
         card.dataset.slug = char.slug;
         card.dataset.index = originalIndex;
         card.style.backgroundColor = char.palette.bg;
         card.style.borderColor = `${char.palette.primary}44`;
         card.style.boxShadow = `0 12px 32px -10px ${char.palette.bg}, 0 0 0 1px ${char.palette.primary}22`;
 
-        let displayedName = char.name;
-        if (char.slug === "flo") {
-          displayedName = FLO_ALIASES[secretState.floAliasIndex % FLO_ALIASES.length];
-        }
-
         let secretCardControls = "";
         if (char.slug === "edward") {
           secretCardControls = `
-            <button type="button" onclick="event.stopPropagation(); restoreEdwardSun()" class="px-2 py-1 rounded-lg bg-[#F2D98A]/20 hover:bg-[#F2D98A]/35 text-[#F2D98A] border border-[#F2D98A]/40 text-[11px] font-semibold transition" title="Rendre ses couleurs à Edward">
+            <button type="button" onclick="event.stopPropagation(); restoreEdwardSun()" class="edward-sun-btn px-2.5 py-1 rounded-lg bg-[#F2D98A] text-[#0B0B1A] font-bold text-[11px] transition hover:scale-105" title="Rendre ses couleurs à Edward">
               ☀️ Soleil
             </button>`;
         } else if (char.slug === "iris") {
@@ -1262,18 +1330,13 @@
             </button>`;
         } else if (char.slug === "victor") {
           secretCardControls = `
-            <button type="button" onclick="event.stopPropagation(); triggerVictorMigraine()" class="px-2 py-1 rounded-lg bg-[#EDE8E4]/15 hover:bg-[#EDE8E4]/30 text-[#EDE8E4] border border-[#EDE8E4]/30 text-[11px] font-semibold transition" title="Lumière vive">
-              ⚡ Lumière vive
+            <button type="button" onclick="event.stopPropagation(); triggerVictorDinner()" class="px-2.5 py-1 rounded-lg bg-[#8B0F1A]/35 hover:bg-[#8B0F1A]/60 text-[#EDE8E4] border border-[#8B0F1A] text-[11px] font-semibold transition" title="Accepter le dîner de Victor">
+              🍽️ Dîner
             </button>`;
         } else if (char.slug === "flo") {
           secretCardControls = `
-            <button type="button" onclick="event.stopPropagation(); fireFloEmptyGun(this)" class="px-2 py-1 rounded-lg bg-[#8E1B2B]/30 hover:bg-[#8E1B2B]/50 text-red-200 border border-[#8E1B2B]/50 text-[11px] font-semibold transition" title="Cliquer sur le pistolet">
+            <button type="button" onclick="event.stopPropagation(); fireFloEmptyGun()" class="px-2 py-1 rounded-lg bg-[#8E1B2B]/30 hover:bg-[#8E1B2B]/50 text-red-200 border border-[#8E1B2B]/50 text-[11px] font-semibold transition" title="Cliquer sur le pistolet">
               🔫 Détente
-            </button>`;
-        } else if (char.slug === "sirius") {
-          secretCardControls = `
-            <button type="button" onclick="event.stopPropagation(); toggleSiriusPolarity(this)" class="px-2 py-1 rounded-lg bg-[#2F6BFF]/25 hover:bg-[#2F6BFF]/40 text-[#C9D1E3] border border-[#2F6BFF]/50 text-[11px] font-semibold transition" title="Basculer polarité masculine / féminine">
-              ⚥ Polarité
             </button>`;
         } else if (char.slug === "aris") {
           secretCardControls = `
@@ -1282,7 +1345,7 @@
             </button>`;
         } else if (char.slug === "emil") {
           secretCardControls = `
-            <span class="px-2 py-1 rounded-lg bg-[#D9822B]/20 text-amber-200 border border-[#D9822B]/40 text-[11px] font-semibold" title="Pouvoir : chauffe-mains. Utilité offensive : aucune.">
+            <span class="px-2 py-1 rounded-lg bg-[#D9822B]/20 text-amber-200 border border-[#D9822B]/40 text-[11px] font-semibold cursor-help" title="Pouvoir : chauffe-mains. Utilité offensive : aucune.">
               🔥 Chauffe-mains
             </span>`;
         }
@@ -1311,7 +1374,7 @@
           ` : ""}
 
           <!-- Zone portrait -->
-          <div class="relative aspect-[4/5] w-full overflow-hidden bg-black/40">
+          <div class="card-visual-body relative aspect-[4/5] w-full overflow-hidden bg-black/40 transition-all duration-300">
             <img alt="${escapeHtml(char.name)}" class="char-portrait w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25 pointer-events-none"></div>
 
@@ -1320,15 +1383,14 @@
               <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md border" style="background:${char.palette.bg}cc; color:${char.palette.primary}; border-color:${char.palette.primary}55;">
                 ${escapeHtml(char.badge)}
               </span>
-              ${char.slug === "flo" ? `<span class="px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono-code text-emerald-300 border border-emerald-500/30">FAUX PAPIERS</span>` : ""}
             </div>
           </div>
 
           <!-- Pied de carte -->
-          <div class="p-4 relative z-10 flex flex-col gap-2">
-            <div>
+          <div class="p-4 relative z-20 flex flex-col gap-2">
+            <div class="card-text-body transition-all duration-300">
               <h2 class="font-display text-lg font-bold tracking-wide leading-tight" style="color:${char.palette.primary}">
-                ${escapeHtml(displayedName)}
+                ${escapeHtml(char.name)}
               </h2>
               <p class="text-xs text-slate-300/85 mt-0.5 italic">
                 ${escapeHtml(char.subtitle)}
@@ -1353,6 +1415,37 @@
       });
     }
 
+    function applyEdwardBlindnessVisual(card, level) {
+      if (!card) return;
+      const visual = card.querySelector(".card-visual-body");
+      const text = card.querySelector(".card-text-body");
+      const gray = level;
+      const blur = (level / 100) * 3;
+      const filterStr = level > 0 ? `grayscale(${gray}%) blur(${blur}px) brightness(${100 - gray * 0.25}%)` : "";
+      if (visual) visual.style.filter = filterStr;
+      if (text) text.style.filter = filterStr;
+    }
+
+    function drawConstellationTether(show) {
+      const path = document.getElementById("tether-path");
+      const edwardCard = document.querySelector('.char-card[data-slug="edward"]');
+      const siriusCard = document.querySelector('.char-card[data-slug="sirius"]');
+      if (!path || !edwardCard || !siriusCard || !show) {
+        if (path) path.setAttribute("opacity", "0");
+        return;
+      }
+      const r1 = edwardCard.getBoundingClientRect();
+      const r2 = siriusCard.getBoundingClientRect();
+      const x1 = r1.left + r1.width / 2;
+      const y1 = r1.top + r1.height / 2;
+      const x2 = r2.left + r2.width / 2;
+      const y2 = r2.top + r2.height / 2;
+      const cx = (x1 + x2) / 2;
+      const cy = Math.min(y1, y2) - 55;
+      path.setAttribute("d", `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
+      path.setAttribute("opacity", "0.85");
+    }
+
     function bindCardSecretBehaviors(card, char, originalIndex) {
       card.addEventListener("touchstart", () => {
         card.classList.add("touch-active");
@@ -1360,31 +1453,35 @@
       }, { passive: true });
 
       card.addEventListener("click", () => {
-        if (char.slug === "flo") {
-          secretState.floAliasIndex++;
-        }
         openCharacterSheet(originalIndex);
       });
 
+      // 1. Edward Nova : cécité au survol, dissipée dès que le curseur quitte la carte, bouton Soleil brillant + fil discret vers Sirius
       if (char.slug === "edward") {
         card.addEventListener("mouseenter", () => {
           drawConstellationTether(true);
-          attractNovaAndSirius(true);
+          clearInterval(secretState.edwardRecoverTimer);
           clearInterval(secretState.edwardBlindTimer);
           secretState.edwardBlindTimer = setInterval(() => {
             secretState.edwardBlindness = Math.min(100, secretState.edwardBlindness + 8);
-            const gray = secretState.edwardBlindness;
-            const blur = (secretState.edwardBlindness / 100) * 2.5;
-            card.style.filter = `grayscale(${gray}%) blur(${blur}px) brightness(${100 - gray * 0.25}%)`;
-          }, 300);
+            applyEdwardBlindnessVisual(card, secretState.edwardBlindness);
+          }, 260);
         });
         card.addEventListener("mouseleave", () => {
-          clearInterval(secretState.edwardBlindTimer);
           drawConstellationTether(false);
-          attractNovaAndSirius(false);
+          clearInterval(secretState.edwardBlindTimer);
+          clearInterval(secretState.edwardRecoverTimer);
+          secretState.edwardRecoverTimer = setInterval(() => {
+            secretState.edwardBlindness = Math.max(0, secretState.edwardBlindness - 12);
+            applyEdwardBlindnessVisual(card, secretState.edwardBlindness);
+            if (secretState.edwardBlindness <= 0) {
+              clearInterval(secretState.edwardRecoverTimer);
+            }
+          }, 120);
         });
       }
 
+      // 2. Vesper Virevolt : équilibre sur un fil + vacillement si souris trop rapide
       if (char.slug === "vesper") {
         card.addEventListener("mousemove", (e) => {
           const rect = card.getBoundingClientRect();
@@ -1407,24 +1504,69 @@
         });
       }
 
-      if (char.slug === "flo") {
+      // 7. Eden Karsen : le site s'assombrit sauf sa carte + notification "Tu es là ?" au départ du curseur
+      if (char.slug === "eden") {
         card.addEventListener("mouseenter", () => {
-          clearTimeout(secretState.floHoverTimer);
-          secretState.floHoverTimer = setTimeout(() => {
-            card.style.transform = "translate(28px, -18px) rotate(4deg)";
-            showToast("🚪 Flo a repéré une issue de secours !");
-            setTimeout(() => { card.style.transform = ""; }, 950);
-          }, 3200);
+          clearTimeout(secretState.edenWorryTimer);
+          hideEdenWorryToast();
+          const rect = card.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const veil = document.getElementById("eden-spotlight-veil");
+          veil.style.background = `radial-gradient(circle 250px at ${cx}px ${cy}px, rgba(16,16,24,0.02) 0%, rgba(4,4,9,0.94) 100%)`;
+          veil.style.opacity = "1";
+          card.style.zIndex = "30";
+          card.style.boxShadow = "0 0 42px rgba(232, 160, 191, 0.5)";
         });
         card.addEventListener("mouseleave", () => {
-          clearTimeout(secretState.floHoverTimer);
+          const veil = document.getElementById("eden-spotlight-veil");
+          veil.style.opacity = "0";
+          card.style.zIndex = "";
+          card.style.boxShadow = "";
+          clearTimeout(secretState.edenWorryTimer);
+          secretState.edenWorryTimer = setTimeout(() => {
+            showEdenWorryToast();
+          }, 450);
         });
       }
 
-      if (char.slug === "sirius") {
+      // 8. Flo Kaliz : fond complètement au noir si survolé trop longtemps, réapparaît après quelques secondes hors survol
+      if (char.slug === "flo") {
+        const darkVeil = card.querySelector(".flo-dark-veil");
         card.addEventListener("mouseenter", () => {
-          drawConstellationTether(true);
-          attractNovaAndSirius(true);
+          clearTimeout(secretState.floRecoverTimer);
+          clearTimeout(secretState.floHoverTimer);
+          secretState.floHoverTimer = setTimeout(() => {
+            if (darkVeil) darkVeil.style.opacity = "1";
+          }, 2600);
+        });
+        card.addEventListener("mouseleave", () => {
+          clearTimeout(secretState.floHoverTimer);
+          clearTimeout(secretState.floRecoverTimer);
+          secretState.floRecoverTimer = setTimeout(() => {
+            if (darkVeil) darkVeil.style.opacity = "0";
+          }, 2200);
+        });
+      }
+
+      // 9. Sirius Corvus : gravité lourde + étoiles qui s'éteignent une par une jusqu'au noir complet, réapparaît après quelques secondes hors survol
+      if (char.slug === "sirius") {
+        const stars = Array.from(card.querySelectorAll(".sirius-star"));
+        const blackout = card.querySelector(".sirius-blackout");
+        card.addEventListener("mouseenter", () => {
+          clearTimeout(secretState.siriusRecoverTimer);
+          clearInterval(secretState.siriusStarTimer);
+          secretState.siriusStarTimer = setInterval(() => {
+            const litStars = stars.filter(st => st.style.opacity !== "0");
+            if (litStars.length > 0) {
+              const pick = litStars[Math.floor(Math.random() * litStars.length)];
+              pick.style.transition = "opacity 0.35s ease";
+              pick.style.opacity = "0";
+            } else {
+              clearInterval(secretState.siriusStarTimer);
+              if (blackout) blackout.style.opacity = "1";
+            }
+          }, 210);
         });
         card.addEventListener("mousemove", (e) => {
           const rect = card.getBoundingClientRect();
@@ -1433,12 +1575,17 @@
           card.style.transform = `translate(${dx}px, ${dy + 3}px) scale(0.99)`;
         });
         card.addEventListener("mouseleave", () => {
-          drawConstellationTether(false);
-          attractNovaAndSirius(false);
+          clearInterval(secretState.siriusStarTimer);
           card.style.transform = "";
+          clearTimeout(secretState.siriusRecoverTimer);
+          secretState.siriusRecoverTimer = setTimeout(() => {
+            if (blackout) blackout.style.opacity = "0";
+            stars.forEach(st => { st.style.opacity = "1"; });
+          }, 2400);
         });
       }
 
+      // 13. Emil Milaro : fatigue chronique progressive
       if (char.slug === "emil") {
         card.addEventListener("mouseenter", () => {
           clearInterval(secretState.emilFatigueTimer);
@@ -1454,51 +1601,12 @@
     }
 
     function restoreEdwardSun() {
+      clearInterval(secretState.edwardBlindTimer);
+      clearInterval(secretState.edwardRecoverTimer);
       secretState.edwardBlindness = 0;
       const card = document.querySelector('.char-card[data-slug="edward"]');
-      if (card) {
-        card.style.filter = "brightness(125%)";
-        setTimeout(() => { card.style.filter = ""; }, 500);
-      }
+      applyEdwardBlindnessVisual(card, 0);
       showToast("☀️ Le soleil rend ses couleurs dorées à Edward Nova.");
-    }
-
-    function drawConstellationTether(show) {
-      const path = document.getElementById("tether-path");
-      const edwardCard = document.querySelector('.char-card[data-slug="edward"]');
-      const siriusCard = document.querySelector('.char-card[data-slug="sirius"]');
-      if (!path || !edwardCard || !siriusCard || !show) {
-        if (path) path.setAttribute("opacity", "0");
-        return;
-      }
-      const r1 = edwardCard.getBoundingClientRect();
-      const r2 = siriusCard.getBoundingClientRect();
-      const x1 = r1.left + r1.width / 2;
-      const y1 = r1.top + r1.height / 2;
-      const x2 = r2.left + r2.width / 2;
-      const y2 = r2.top + r2.height / 2;
-      const cx = (x1 + x2) / 2;
-      const cy = Math.min(y1, y2) - 55;
-      path.setAttribute("d", `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
-      path.setAttribute("opacity", "0.95");
-    }
-
-    function attractNovaAndSirius(active) {
-      const edwardCard = document.querySelector('.char-card[data-slug="edward"]');
-      const siriusCard = document.querySelector('.char-card[data-slug="sirius"]');
-      if (!edwardCard || !siriusCard) return;
-      if (!active) {
-        edwardCard.style.boxShadow = "";
-        siriusCard.style.boxShadow = "";
-        return;
-      }
-      const r1 = edwardCard.getBoundingClientRect();
-      const r2 = siriusCard.getBoundingClientRect();
-      const pullX = Math.sign(r2.left - r1.left) * 8;
-      edwardCard.style.transform = `translateX(${pullX}px) scale(1.02)`;
-      siriusCard.style.transform = `translateX(${-pullX}px) scale(1.02)`;
-      edwardCard.style.boxShadow = "0 0 28px rgba(242, 217, 138, 0.45)";
-      siriusCard.style.boxShadow = "0 0 28px rgba(47, 107, 255, 0.45)";
     }
 
     function toggleIrisIdCard(btn) {
@@ -1510,12 +1618,31 @@
     function triggerVeranResonance() {
       const overlay = document.getElementById("veran-alert-overlay");
       const bar = document.getElementById("veran-alert-bar");
+      const glitchLayer = document.getElementById("veran-glitch-layer");
+      const focusBox = document.getElementById("veran-fragment-focus");
+
+      secretState.veranVisitCounter++;
+      const idx = (secretState.veranVisitCounter + Math.floor(Math.random() * VERAN_MEMORY_FRAGMENTS.length)) % VERAN_MEMORY_FRAGMENTS.length;
+      focusBox.textContent = VERAN_MEMORY_FRAGMENTS[idx];
+
+      glitchLayer.innerHTML = "";
+      for (let i = 0; i < 7; i++) {
+        const fragText = VERAN_MEMORY_FRAGMENTS[(idx + i) % VERAN_MEMORY_FRAGMENTS.length];
+        const span = document.createElement("div");
+        span.className = "veran-glitch-fragment absolute font-mono-code text-xs px-2.5 py-1 border border-[#4F7DFF]/50 bg-[#0D0D0D]/80 text-[#C9A24B]";
+        span.style.top = `${10 + Math.random() * 78}%`;
+        span.style.left = `${5 + Math.random() * 65}%`;
+        span.style.opacity = `${0.45 + Math.random() * 0.45}`;
+        span.textContent = fragText;
+        glitchLayer.appendChild(span);
+      }
+
       overlay.classList.remove("hidden");
       overlay.classList.add("flex");
       bar.style.width = "0%";
       let progress = 0;
       const timer = setInterval(() => {
-        progress += 8;
+        progress += 7;
         bar.style.width = `${Math.min(100, progress)}%`;
         if (progress >= 100) {
           clearInterval(timer);
@@ -1524,15 +1651,49 @@
             overlay.classList.remove("flex");
           }, 300);
         }
-      }, 150);
+      }, 160);
     }
 
-    function triggerVictorMigraine() {
-      const flash = document.getElementById("migraine-flash");
-      flash.classList.remove("migraine-overlay");
-      void flash.offsetWidth;
-      flash.classList.add("migraine-overlay");
-      showToast("⚠️ Scintillement lumineux : migraine déclenchée chez Victor.");
+    function triggerVictorDinner() {
+      const overlay = document.getElementById("victor-death-overlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      requestAnimationFrame(() => {
+        overlay.style.opacity = "1";
+      });
+      setTimeout(() => {
+        overlay.style.opacity = "0";
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+          overlay.classList.remove("flex");
+        }, 700);
+      }, 3200);
+    }
+
+    function showEdenWorryToast() {
+      let msgBox = document.getElementById("eden-worry-toast");
+      if (!msgBox) {
+        msgBox = document.createElement("div");
+        msgBox.id = "eden-worry-toast";
+        msgBox.className = "fixed bottom-24 left-5 z-[125] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#101018]/95 border border-[#E8A0BF]/60 text-[#E8A0BF] text-xs sm:text-sm shadow-2xl backdrop-blur-md transition-all duration-300";
+        msgBox.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full bg-[#E8A0BF] animate-ping"></span>
+          <div>
+            <p class="font-bold text-[11px] uppercase tracking-wider opacity-75">Eden Karsen</p>
+            <p class="font-medium text-white">« Tu es là ? »</p>
+          </div>`;
+        document.body.appendChild(msgBox);
+      }
+      msgBox.style.opacity = "1";
+      msgBox.style.transform = "translateY(0)";
+    }
+
+    function hideEdenWorryToast() {
+      const msgBox = document.getElementById("eden-worry-toast");
+      if (msgBox) {
+        msgBox.style.opacity = "0";
+        msgBox.style.transform = "translateY(10px)";
+      }
     }
 
     function fireFloEmptyGun() {
@@ -1552,15 +1713,6 @@
       } catch (e) {}
       const quote = FLO_GUN_QUOTES[Math.floor(Math.random() * FLO_GUN_QUOTES.length)];
       showToast(quote);
-    }
-
-    function toggleSiriusPolarity() {
-      secretState.siriusFeminine = !secretState.siriusFeminine;
-      const label = secretState.siriusFeminine ? "Polarité Féminine (Iris Indigo)" : "Polarité Masculine (Iris Argent)";
-      showToast(`⚥ Sirius Corvus : ${label}`);
-      if (!document.getElementById("sheet-modal").classList.contains("hidden")) {
-        renderSheetContent(siteData.characters[currentSheetIndex]);
-      }
     }
 
     function triggerArisSpray() {
@@ -1608,7 +1760,7 @@
       }
 
       currentSheetIndex = index;
-      secretState.edenDodgeCount = 0;
+      hideEdenWorryToast();
       const modal = document.getElementById("sheet-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1715,13 +1867,32 @@
         editBtn.classList.add("hidden");
       }
 
+      // Bouton Fermer sur la fiche d'Eden : fuit le curseur quand il s'approche, sauf s'il est acculé contre un bord ou un angle
+      closeBtn.style.position = "relative";
       closeBtn.style.transform = "";
-      closeBtn.onmouseenter = () => {
-        if (char.slug === "eden" && secretState.edenDodgeCount < 2) {
-          secretState.edenDodgeCount++;
-          const offsetX = secretState.edenDodgeCount === 1 ? -42 : 28;
-          const offsetY = secretState.edenDodgeCount === 1 ? 12 : -8;
-          closeBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+      let edenBtnX = 0;
+      let edenBtnY = 0;
+      topbar.onmousemove = (e) => {
+        if (char.slug !== "eden") return;
+        const btnRect = closeBtn.getBoundingClientRect();
+        const barRect = topbar.getBoundingClientRect();
+        const btnCenterX = btnRect.left + btnRect.width / 2;
+        const btnCenterY = btnRect.top + btnRect.height / 2;
+        const dx = btnCenterX - e.clientX;
+        const dy = btnCenterY - e.clientY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 75 && dist > 1) {
+          const stepX = (dx / dist) * 26;
+          const stepY = (dy / dist) * 14;
+          const minOffsetX = -(btnRect.left - barRect.left - edenBtnX - 8);
+          const maxOffsetX = barRect.right - btnRect.right + edenBtnX - 8;
+          const minOffsetY = -(btnRect.top - barRect.top - edenBtnY - 4);
+          const maxOffsetY = barRect.bottom - btnRect.bottom + edenBtnY - 4;
+
+          edenBtnX = Math.max(minOffsetX, Math.min(maxOffsetX, edenBtnX + stepX));
+          edenBtnY = Math.max(minOffsetY, Math.min(maxOffsetY, edenBtnY + stepY));
+          closeBtn.style.transform = `translate(${edenBtnX.toFixed(1)}px, ${edenBtnY.toFixed(1)}px)`;
         }
       };
 
@@ -1730,11 +1901,8 @@
       if (char.slug === "edward") {
         secretBannerHtml = `
           <div class="p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3" style="background:${panelBg}; border-color:${char.palette.primary}44;">
-            <span class="text-xs">✨ Un fil lumineux relie Edward Nova à Sirius Corvus.</span>
-            <div class="flex gap-2">
-              <button onclick="restoreEdwardSun()" class="px-3 py-1.5 rounded-xl text-xs font-bold" style="background:${char.palette.primary}; color:#0B0B1A;">☀️ Soleil</button>
-              <button onclick="jumpToCharacter('sirius')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-current/25">Suivre le fil vers Sirius →</button>
-            </div>
+            <span class="text-xs">✨ Lumière en exil : dissipe le voile grisâtre qui brouille sa vue.</span>
+            <button onclick="restoreEdwardSun()" class="px-3 py-1.5 rounded-xl text-xs font-bold" style="background:${char.palette.primary}; color:#0B0B1A;">☀️ Soleil</button>
           </div>`;
       } else if (char.slug === "veran") {
         secretBannerHtml = `
@@ -1745,8 +1913,8 @@
       } else if (char.slug === "victor") {
         secretBannerHtml = `
           <div class="p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3" style="background:${panelBg}; border-color:#8B0F1A;">
-            <span class="text-xs">⚠️ Sensibilité extrême à la lumière vive.</span>
-            <button onclick="triggerVictorMigraine()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#8B0F1A] text-white">⚡ Lumière vive</button>
+            <span class="text-xs">⚠️ Faim insatiable : ne t'approche pas trop près.</span>
+            <button onclick="triggerVictorDinner()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#8B0F1A] text-white">🍽️ Dîner</button>
           </div>`;
       } else if (char.slug === "flo") {
         secretBannerHtml = `
@@ -1757,15 +1925,6 @@
               <button onclick="jumpToCharacter('hector')" class="px-2.5 py-1.5 rounded-xl text-xs border border-current/25">Hector</button>
               <button onclick="jumpToCharacter('eden')" class="px-2.5 py-1.5 rounded-xl text-xs border border-current/25">Eden</button>
               <button onclick="jumpToCharacter('edgar')" class="px-2.5 py-1.5 rounded-xl text-xs border border-red-400/40 text-red-300 edgar-tremor">Edgar</button>
-            </div>
-          </div>`;
-      } else if (char.slug === "sirius") {
-        secretBannerHtml = `
-          <div class="p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3" style="background:${panelBg}; border-color:${char.palette.secondary}66;">
-            <span class="text-xs">⚥ Silhouette actuelle : <strong>${secretState.siriusFeminine ? "Féminine" : "Masculine"}</strong></span>
-            <div class="flex gap-2">
-              <button onclick="toggleSiriusPolarity()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white" style="background:${char.palette.secondary};">Basculer la polarité</button>
-              <button onclick="jumpToCharacter('edward')" class="px-3 py-1.5 rounded-xl text-xs border border-current/25">Attraction vers Edward →</button>
             </div>
           </div>`;
       } else if (char.slug === "aris") {
@@ -2304,7 +2463,7 @@
     }
 
     function resetAllEdits() {
-      localStorage.removeItem(STORAGE_KEY);
+      safeStorageRemove(STORAGE_KEY);
       siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
       renderGrid();
       showToast("Données par défaut restaurées.");
@@ -2330,6 +2489,7 @@
 
     function initStarfield() {
       const canvas = document.getElementById("starfield");
+      if (!canvas) return;
       const ctx = canvas.getContext("2d");
       let stars = [];
 
@@ -2387,10 +2547,11 @@
       }
     });
 
-    // Initialisation
+    // Initialisation immédiate
     loadInitialData();
     initStarfield();
     renderGrid();
+    tryLoadExternalFichesJs();
   </script>
 </body>
 </html>
