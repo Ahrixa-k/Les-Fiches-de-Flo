@@ -532,6 +532,78 @@
     .adrian-scratch { transition: opacity 0.7s ease; }
     .adrian-scratch.revealed { opacity: 0; }
 
+
+    /* ===== Boutons de cartes : effets ===== */
+    .vesper-stage, .eden-eye, .edgar-guard, .flo-call, .adrian-surv { position: absolute; pointer-events: none; z-index: 16; }
+    .vesper-stage { inset: 0; overflow: hidden; z-index: 14; }
+    @keyframes vesperSpot { 0% { opacity: 0; } 20% { opacity: 0.75; } 80% { opacity: 0.6; } 100% { opacity: 0; } }
+    .vesper-spot {
+      position: absolute; top: -10px; width: 150px; height: 110%;
+      background: linear-gradient(to bottom, rgba(255, 232, 246, 0.6), rgba(255, 111, 168, 0) 88%);
+      clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+      opacity: 0; animation: vesperSpot 2.6s ease forwards;
+    }
+    @keyframes vesperConfetti { to { transform: translate(var(--dx, 0px), 560px) rotate(var(--r, 360deg)); } }
+    .vesper-confetti { position: absolute; top: -14px; width: 6px; height: 11px; opacity: 0.95; animation: vesperConfetti var(--d, 2.2s) ease-in forwards; }
+
+    #hector-envelope {
+      position: fixed; z-index: 70; width: 52px; height: 36px; padding: 0; background: none; border: 0; cursor: pointer;
+      transition: top 2.6s cubic-bezier(0.35, 0.05, 0.25, 1);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+    }
+    @keyframes envSway { 0%, 100% { transform: rotate(-14deg) translateX(-6px); } 50% { transform: rotate(14deg) translateX(6px); } }
+    @keyframes envBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    #hector-envelope.gliding { animation: envSway 1.1s ease-in-out infinite; }
+    #hector-envelope.landed { animation: envBob 1.8s ease-in-out infinite; }
+    #hector-letter-overlay {
+      position: fixed; inset: 0; z-index: 135; display: flex; align-items: center; justify-content: center;
+      background: rgba(0, 0, 0, 0.6); padding: 20px; cursor: pointer;
+    }
+    .hector-letter {
+      max-width: 340px; padding: 26px 26px 18px; transform: rotate(-1.5deg);
+      background: #EFE4C8; color: #2d2113; border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(120, 84, 30, 0.25);
+    }
+    .hector-letter-text { margin: 0; font-family: 'Caveat', cursive; font-size: 24px; line-height: 1.25; }
+    .hector-letter-sign { margin: 12px 0 0; text-align: right; font-family: 'Caveat', cursive; font-size: 22px; }
+    .hector-letter-hint { margin: 10px 0 0; text-align: center; font-size: 10px; letter-spacing: 0.1em; opacity: 0.5; }
+
+    @keyframes edenEyeOpen { from { transform: translateX(-50%) scaleY(0.05); opacity: 0; } to { transform: translateX(-50%) scaleY(1); opacity: 1; } }
+    @keyframes edenBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+    .eden-eye { left: 50%; top: 24%; width: 170px; transform: translateX(-50%); animation: edenEyeOpen 0.6s ease-out; filter: drop-shadow(0 0 12px rgba(232, 160, 191, 0.7)); }
+    .eden-eye svg { display: block; width: 100%; animation: edenBlink 4.6s infinite; }
+
+    @keyframes edgarGuardWalk { from { left: -90px; } to { left: 100%; } }
+    @keyframes edgarGuardBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .edgar-guard { bottom: 36%; width: 80px; animation: edgarGuardWalk 5s linear forwards; }
+    .edgar-guard svg { display: block; width: 100%; animation: edgarGuardBob 0.6s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.8)); }
+    @keyframes floTremble {
+      0%, 100% { transform: translate(0, 0) rotate(0); }
+      25% { transform: translate(-3px, 1px) rotate(-0.6deg); }
+      50% { transform: translate(3px, -1px) rotate(0.6deg); }
+      75% { transform: translate(-2px, -2px) rotate(-0.4deg); }
+    }
+    .char-card[data-slug="flo"].flo-trembling { animation: floTremble 0.09s infinite !important; }
+    @keyframes floRing { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+    .flo-call { left: 12px; right: 12px; top: 58px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: rgba(10, 8, 12, 0.92); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; }
+    .flo-call-ring { font-size: 20px; animation: floRing 0.25s infinite; display: inline-block; }
+    .flo-call-name { margin: 0; font-size: 13px; font-weight: 700; }
+    .flo-call-sub { margin: 0; font-size: 11px; opacity: 0.7; }
+
+    .adrian-surv {
+      left: 0; right: 0; top: 0; bottom: 112px; overflow: hidden;
+      background: repeating-linear-gradient(to bottom, rgba(0, 20, 8, 0.78) 0px, rgba(0, 20, 8, 0.78) 2px, rgba(0, 40, 16, 0.82) 3px, rgba(0, 40, 16, 0.82) 4px);
+      font-family: 'JetBrains Mono', monospace; color: #4cff7a;
+    }
+    @keyframes recBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+    .adrian-surv-rec { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+    .adrian-surv-rec b { color: #ff4a4a; animation: recBlink 1s infinite; }
+    .adrian-reticle { position: absolute; left: calc(50% - 35px); top: 38%; filter: drop-shadow(0 0 4px #4cff7a); }
+    .adrian-surv-log { position: absolute; left: 10px; right: 10px; bottom: 8px; font-size: 10px; line-height: 1.5; }
+    .adrian-surv-log p { margin: 0; text-shadow: 0 0 4px rgba(76, 255, 122, 0.7); }
+
+    .const-star { transition: transform 0.9s ease; }
+
     /* Animation barres égaliseur audio */
     @keyframes eqBar {
       0%, 100% { height: 25%; }
@@ -1725,6 +1797,9 @@
         card.style.boxShadow = `0 12px 32px -10px ${char.palette.bg}, 0 0 0 1px ${char.palette.primary}22`;
 
         let secretCardControls = "";
+        const pc = char.palette.primary;
+        const mkBtn = (fn, label, title) => `
+          <button type="button" onclick="event.stopPropagation(); ${fn}" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition hover:brightness-125" style="background:${pc}22; color:${pc}; border:1px solid ${pc}66;" title="${title}">${label}</button>`;
         if (char.slug === "edward") {
           secretCardControls = `
             <button type="button" onclick="event.stopPropagation(); restoreEdwardSun()" class="edward-sun-btn px-2.5 py-1 rounded-lg bg-[#F2D98A] text-[#0B0B1A] font-bold text-[11px] transition hover:scale-105" title="Rendre ses couleurs à Edward">
@@ -1755,6 +1830,21 @@
             <button type="button" onclick="event.stopPropagation(); triggerArisSpray()" class="px-2 py-1 rounded-lg bg-[#FF5FA2]/25 hover:bg-[#FF5FA2]/40 text-pink-200 border border-[#FF5FA2]/50 text-[11px] font-semibold transition" title="Vaporiser le spray calmant">
               🫧 Spray
             </button>`;
+        } else if (char.slug === "vesper") {
+          secretCardControls = mkBtn("vesperPerformance()", "🎪 Numéro", "Faire faire un numéro à Vesper");
+        } else if (char.slug === "hector") {
+          secretCardControls = mkBtn("hectorMail()", "📮 Courrier", "Hector envoie un pli");
+        } else if (char.slug === "eden") {
+          secretCardControls = mkBtn("edenReply()", "💬 Répondre", "Répondre à Eden")
+            + mkBtn("edenBlock()", "🚫 Bloquer", "Essayer de bloquer Eden")
+            + mkBtn("edenWatch()", "👁️", "Eden surveille Flo");
+        } else if (char.slug === "sirius") {
+          secretCardControls = mkBtn("siriusDoubt()", "🌌 Douter", "Laisser le doute gagner Sirius");
+        } else if (char.slug === "edgar") {
+          secretCardControls = mkBtn("edgarCorrupt()", "💵 Corrompre", "Dépenser 10 billets")
+            + mkBtn("edgarCall()", "☎️", "Edgar appelle Flo");
+        } else if (char.slug === "adrian") {
+          secretCardControls = mkBtn("adrianSurveillance()", "🕶️ Surveillance", "Activer la surveillance");
         } else if (char.slug === "emil") {
           secretCardControls = `
             <span class="px-2 py-1 rounded-lg bg-[#D9822B]/20 text-amber-200 border border-[#D9822B]/40 text-[11px] font-semibold cursor-help" title="Pouvoir : chauffe-mains. Utilité offensive : aucune.">
@@ -2307,7 +2397,10 @@
       if (char.slug === "adrian") bindAdrianScratch(card);
     }
 
-    // Constellation : cliquer les 5 étoiles dans l'ordre trace la figure et débloque une réplique
+    // Constellation : cliquer les étoiles dans l'ordre trace la figure et débloque une réplique.
+    // "Douter" (Sirius) déplace une étoile et change l'ordre à suivre.
+    const constApi = {};
+
     function bindConstellation(card, slug) {
       const svg = card.querySelector(".const-svg");
       if (!svg) return;
@@ -2316,7 +2409,22 @@
       const lines = Array.from(svg.querySelectorAll(".const-line"));
       const quoteEl = card.querySelector(".const-quote");
       const st = { next: 0, done: false, timer: null };
+      const order = stars.map((_, i) => i); // order[k] = étoile attendue au rang k
+      const pos = set.pts.map(p => [p[0], p[1]]);
       const notes = [523.25, 587.33, 659.25, 783.99, 1046.5];
+
+      const layout = () => {
+        lines.forEach((l, k) => {
+          const a = pos[order[k]], b = pos[order[k + 1]];
+          l.setAttribute("x1", a[0]);
+          l.setAttribute("y1", a[1]);
+          l.setAttribute("x2", b[0]);
+          l.setAttribute("y2", b[1]);
+          l.style.setProperty("--len", Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1));
+        });
+        order.forEach((starIdx, rank) => stars[starIdx].style.setProperty("--i", rank));
+      };
+      layout();
 
       const reset = () => {
         st.next = 0;
@@ -2326,20 +2434,20 @@
         svg.classList.remove("const-complete");
       };
 
-      const press = (i) => {
+      const press = (idx) => {
         if (st.done) reset();
-        if (i !== st.next) {
+        if (idx !== order[st.next]) {
           reset();
-          if (i !== 0) {
-            stars[i].classList.add("const-wrong");
-            setTimeout(() => stars[i].classList.remove("const-wrong"), 380);
+          if (idx !== order[0]) {
+            stars[idx].classList.add("const-wrong");
+            setTimeout(() => stars[idx].classList.remove("const-wrong"), 380);
             playTone(150, 0.12, "sawtooth", 0.04);
             return;
           }
         }
-        stars[i].classList.add("const-on");
-        if (i > 0) lines[i - 1].classList.add("on");
-        playTone(notes[i], 0.22, "sine", 0.08);
+        stars[idx].classList.add("const-on");
+        if (st.next > 0) lines[st.next - 1].classList.add("on");
+        playTone(notes[st.next % notes.length], 0.22, "sine", 0.08);
         st.next++;
         if (st.next === stars.length) {
           st.done = true;
@@ -2353,6 +2461,24 @@
           showToast("✦ Constellation tracée : réplique débloquée.");
         }
       };
+
+      const doubt = () => {
+        reset();
+        if (quoteEl) quoteEl.classList.remove("show");
+        // une étoile (pas la première) se décale
+        const j = 1 + Math.floor(Math.random() * (stars.length - 1));
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const nx = clamp(pos[j][0] + (Math.random() < 0.5 ? -1 : 1) * (28 + Math.random() * 22), 30, 270);
+        const ny = clamp(pos[j][1] + (Math.random() < 0.5 ? -1 : 1) * (28 + Math.random() * 22), 80, 320);
+        pos[j] = [nx, ny];
+        stars[j].style.transform = `translate(${(nx - set.pts[j][0]).toFixed(1)}px, ${(ny - set.pts[j][1]).toFixed(1)}px)`;
+        // deux étoiles permutent dans l'ordre à suivre
+        const a = Math.floor(Math.random() * order.length);
+        const b = (a + 1 + Math.floor(Math.random() * (order.length - 1))) % order.length;
+        [order[a], order[b]] = [order[b], order[a]];
+        layout();
+      };
+      constApi[slug] = { doubt };
 
       stars.forEach((el, i) => {
         el.addEventListener("pointerdown", (e) => {
@@ -2482,6 +2608,353 @@
       });
     }
 
+    // =========================================================================
+    // BOUTONS DE CARTES : actions
+    // =========================================================================
+    const getCard = (slug) => document.querySelector(`.char-card[data-slug="${slug}"]`);
+    // fait défiler la page jusqu'à une carte si elle n'est pas entièrement visible (pour que l'effet se voie)
+    function ensureCardVisible(card) {
+      const r = card.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // --- Vesper : numéro (salto, projecteurs, confettis)
+    function vesperPerformance() {
+      const card = getCard("vesper");
+      if (!card) return;
+      const w = vesperWalker;
+      const now = performance.now();
+      if (now < (w.cooldownUntil || 0)) {
+        showToast("🎪 Vesper reprend son souffle...");
+        return;
+      }
+      w.cooldownUntil = now + 4500;
+      if (!w.raf || w.card !== card) {
+        const r = card.getBoundingClientRect();
+        vesperWalkerStart(card, { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+      }
+      if (w.state === "walk") {
+        w.state = "flip";
+        w.flipT0 = performance.now();
+      }
+      const stage = document.createElement("div");
+      stage.className = "vesper-stage";
+      stage.innerHTML = `<div class="vesper-spot" style="left:6%"></div><div class="vesper-spot" style="right:6%; animation-delay:0.15s"></div>`;
+      const colors = ["#FF6FA8", "#ffffff", "#FFD166", "#9bc0ff"];
+      for (let i = 0; i < 26; i++) {
+        const c = document.createElement("i");
+        c.className = "vesper-confetti";
+        c.style.left = `${Math.random() * 100}%`;
+        c.style.background = colors[i % colors.length];
+        c.style.setProperty("--d", `${(1.8 + Math.random() * 1.4).toFixed(2)}s`);
+        c.style.setProperty("--dx", `${((Math.random() - 0.5) * 60).toFixed(0)}px`);
+        c.style.setProperty("--r", `${Math.round(Math.random() * 720 - 360)}deg`);
+        c.style.animationDelay = `${(Math.random() * 0.6).toFixed(2)}s`;
+        stage.appendChild(c);
+      }
+      card.appendChild(stage);
+      setTimeout(() => stage.remove(), 3800);
+      playTone(660, 0.1, "triangle", 0.05);
+      showToast("🎪 Vesper : « Mesdames et messieurs... un salto ! »");
+    }
+
+    // --- Hector : une enveloppe glisse jusqu'en bas de l'écran ; un clic l'ouvre
+    const HECTOR_NOTES = [
+      "Livraison : 3e quai, avant l'aube. Ne pose pas de questions. Le colis non plus.",
+      "Le courrier arrive toujours, même quand les gens n'arrivent plus.",
+      "Cache ça sous ta veste. Et si on te demande, tu ne m'as jamais vu.",
+      "Gare nord, consigne 14. Le code, tu le connais. Sinon, tu ne devrais pas être là.",
+      "Je n'ai jamais perdu une lettre. Les gens, c'est une autre histoire.",
+      "Éteins en sortant. Les ampoules coûtent cher, surtout les miennes.",
+      "Ce pli est lourd. Ne l'ouvre pas avant d'être arrivé."
+    ];
+
+    function hectorMail() {
+      const card = getCard("hector");
+      if (!card) return;
+      const old = document.getElementById("hector-envelope");
+      if (old) old.remove();
+      const r = card.getBoundingClientRect();
+      const env = document.createElement("button");
+      env.id = "hector-envelope";
+      env.type = "button";
+      env.setAttribute("aria-label", "Enveloppe de Hector");
+      env.innerHTML = `
+        <svg viewBox="0 0 64 44" width="52" height="36">
+          <rect x="2" y="4" width="60" height="38" rx="4" fill="#EFE4C8" stroke="#8a6a36" stroke-width="2"/>
+          <path d="M3 6 L32 27 L61 6" fill="none" stroke="#8a6a36" stroke-width="2"/>
+          <circle cx="32" cy="27" r="5" fill="#8B0F1A"/>
+        </svg>`;
+      env.style.left = `${r.left + r.width / 2 - 26}px`;
+      env.style.top = `${Math.max(10, r.top + 70)}px`;
+      env.classList.add("gliding");
+      document.body.appendChild(env);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        env.style.top = `${window.innerHeight - 74}px`;
+      }));
+      env.addEventListener("transitionend", () => {
+        env.classList.remove("gliding");
+        env.classList.add("landed");
+      }, { once: true });
+      env.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        openHectorLetter(env);
+      });
+      playTone(300, 0.08, "triangle", 0.05);
+    }
+
+    function openHectorLetter(env) {
+      const note = HECTOR_NOTES[Math.floor(Math.random() * HECTOR_NOTES.length)];
+      env.remove();
+      const ov = document.createElement("div");
+      ov.id = "hector-letter-overlay";
+      ov.innerHTML = `<div class="hector-letter"><p class="hector-letter-text">${escapeHtml(note)}</p><p class="hector-letter-sign">— H. M.</p><p class="hector-letter-hint">cliquer pour refermer</p></div>`;
+      ov.addEventListener("pointerdown", () => ov.remove());
+      document.body.appendChild(ov);
+      playTone(240, 0.1, "triangle", 0.05);
+    }
+
+    // --- Eden : répondre, bloquer, surveiller Flo
+    const EDEN_REPLY_PAIRS = [
+      ["Tu vois que tu m'écoutes.", "Je savais que tu répondrais. Toujours."],
+      ["Là. Ce n'était pas si difficile.", "Reste. Ne pars plus."],
+      ["Enfin.", "Je t'avais dit que tu reviendrais."]
+    ];
+    const EDEN_BLOCK_SMS = [
+      "Tu m'as bloqué ?", "TU M'AS BLOQUÉ ?!", "Je vois que tu as essayé.", "Ça ne marche pas avec moi.",
+      "Je trouverai un autre moyen de te parler.", "Réponds.", "Pourquoi tu fais ça ?", "C'est de ta faute, tu sais.",
+      "Débloque-moi.", "Tu ne peux pas m'éviter.", "Je n'ai pas fini de te parler.", "Réponds-moi. Maintenant.",
+      "Regarde ce que tu me fais faire.", "Je sais que tu lis ça."
+    ];
+
+    function ensureEdenSmsLayer() {
+      let layer = document.getElementById("eden-sms-layer");
+      if (!layer) {
+        layer = document.createElement("div");
+        layer.id = "eden-sms-layer";
+        document.body.appendChild(layer);
+      }
+      return layer;
+    }
+
+    function edenReply() {
+      hideEdenWorryToast(true);
+      ensureEdenSmsLayer();
+      const pair = EDEN_REPLY_PAIRS[Math.floor(Math.random() * EDEN_REPLY_PAIRS.length)];
+      edenSmsTimers.push(setTimeout(() => spawnEdenSms(pair[0]), 300));
+      edenSmsTimers.push(setTimeout(() => spawnEdenSms(pair[1]), 1700));
+      playTone(880, 0.12, "sine", 0.05);
+    }
+
+    function edenBlock() {
+      hideEdenWorryToast(true);
+      ensureEdenSmsLayer();
+      const pool = EDEN_BLOCK_SMS.slice().sort(() => Math.random() - 0.5);
+      pool.forEach((txt, i) => {
+        edenSmsTimers.push(setTimeout(() => spawnEdenSms(txt), i * 170));
+      });
+      const card = getCard("eden");
+      if (card) {
+        card.classList.add("eden-shaking");
+        setTimeout(() => card.classList.remove("eden-shaking"), 1400);
+      }
+      setTimeout(() => showToast("🚫 Impossible de bloquer ce contact."), 2700);
+      playTone(200, 0.2, "sawtooth", 0.05);
+    }
+
+    const edenWatchState = { handler: null, timer: null };
+
+    function stopEdenWatch() {
+      if (edenWatchState.handler) document.removeEventListener("mousemove", edenWatchState.handler);
+      edenWatchState.handler = null;
+      clearTimeout(edenWatchState.timer);
+      document.querySelectorAll(".eden-eye").forEach(e => e.remove());
+    }
+
+    function edenWatch() {
+      const flo = getCard("flo");
+      if (!flo) {
+        showToast("👁️ Flo est introuvable... pour l'instant.");
+        return;
+      }
+      if (flo.querySelector(".eden-eye")) {
+        stopEdenWatch();
+        return;
+      }
+      const eye = document.createElement("div");
+      eye.className = "eden-eye";
+      eye.innerHTML = `
+        <svg viewBox="0 0 120 70">
+          <path d="M4 35 Q60 -8 116 35 Q60 78 4 35 Z" fill="rgba(20,6,14,0.88)" stroke="#E8A0BF" stroke-width="3"/>
+          <circle class="eden-iris" cx="60" cy="35" r="17" fill="#E8A0BF"/>
+          <circle class="eden-pupil" cx="60" cy="35" r="8" fill="#12040b"/>
+          <circle cx="55" cy="30" r="2.5" fill="#fff" opacity="0.8"/>
+        </svg>`;
+      ensureCardVisible(flo);
+      flo.appendChild(eye);
+      const iris = eye.querySelector(".eden-iris");
+      const pupil = eye.querySelector(".eden-pupil");
+      const svg = eye.querySelector("svg");
+      edenWatchState.handler = (e) => {
+        const r = svg.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1;
+        const m = Math.min(1, d / 220);
+        const t = `translate(${(dx / d * 14 * m).toFixed(1)} ${(dy / d * 7 * m).toFixed(1)})`;
+        iris.setAttribute("transform", t);
+        pupil.setAttribute("transform", t);
+      };
+      document.addEventListener("mousemove", edenWatchState.handler);
+      clearTimeout(edenWatchState.timer);
+      edenWatchState.timer = setTimeout(stopEdenWatch, 10000);
+      showToast("👁️ Eden garde un œil sur Flo.");
+    }
+
+    // --- Sirius : le doute décale une étoile et change l'ordre de la constellation
+    function siriusDoubt() {
+      if (constApi.sirius) constApi.sirius.doubt();
+      showToast("🌌 Sirius doute : une étoile a bougé, l'ordre n'est plus le même.");
+      playTone(196, 0.3, "sine", 0.06);
+    }
+
+    // --- Edgar : corrompre (10 billets) et appeler Flo
+    const EDGAR_QUOTES = [
+      "« Tout se négocie. Même ta loyauté. »",
+      "« Je ne hausse jamais la voix. Je n'en ai pas besoin. »",
+      "« L'argent n'achète pas la peur. Il la rend simplement plus élégante. »",
+      "« Les requins ne chassent pas. Ils attendent que tu nages vers eux. »"
+    ];
+
+    function edgarCorrupt() {
+      if (secretState.edgarBills < 10) {
+        showToast(`💵 Il faut 10 billets pour corrompre (${secretState.edgarBills}/10). Attrape-les sur la carte.`);
+        return;
+      }
+      secretState.edgarBills -= 10;
+      document.querySelectorAll(".edgar-count").forEach(c => { c.textContent = secretState.edgarBills; });
+      playTone(520, 0.12, "triangle", 0.05);
+      if (Math.random() < 0.5) {
+        showToast(EDGAR_QUOTES[Math.floor(Math.random() * EDGAR_QUOTES.length)]);
+      } else {
+        edgarGuard();
+      }
+    }
+
+    function edgarGuard() {
+      const card = getCard("edgar");
+      if (!card) return;
+      const g = document.createElement("div");
+      g.className = "edgar-guard";
+      g.innerHTML = `
+        <svg viewBox="0 0 80 130">
+          <circle cx="40" cy="16" r="11" fill="#1b1d22"/>
+          <rect x="30" y="12" width="9" height="5" rx="1" fill="#0a0a0c"/><rect x="41" y="12" width="9" height="5" rx="1" fill="#0a0a0c"/>
+          <rect x="31" y="13" width="3" height="1.5" fill="#fff" opacity="0.7"/>
+          <path d="M14 34 Q40 24 66 34 L70 84 L10 84 Z" fill="#08090b"/>
+          <path d="M33 30 L40 52 L47 30 Z" fill="#e8e8ea"/><path d="M39 36 L41 36 L42 58 L40 62 L38 58 Z" fill="#8B0F1A"/>
+          <rect x="16" y="84" width="20" height="40" rx="3" fill="#08090b"/><rect x="44" y="84" width="20" height="40" rx="3" fill="#08090b"/>
+          <path d="M10 36 L6 80 M70 36 L74 80" stroke="#08090b" stroke-width="9" stroke-linecap="round"/>
+          <path d="M52 14 Q60 16 58 28" stroke="#9aa0aa" stroke-width="1.2" fill="none"/>
+        </svg>`;
+      card.appendChild(g);
+      setTimeout(() => g.remove(), 5300);
+      showToast("🕶️ Un garde du corps passe. Sans un mot.");
+    }
+
+    function edgarCall() {
+      const flo = getCard("flo");
+      if (!flo) {
+        showToast("☎️ Edgar compose le numéro de Flo. Personne ne répond.");
+        return;
+      }
+      ensureCardVisible(flo);
+      flo.classList.add("flo-trembling");
+      setTimeout(() => flo.classList.remove("flo-trembling"), 2600);
+      const old = flo.querySelector(".flo-call");
+      if (old) old.remove();
+      const call = document.createElement("div");
+      call.className = "flo-call";
+      call.innerHTML = `<span class="flo-call-ring">📞</span><div><p class="flo-call-name">Edgar Kaliz</p><p class="flo-call-sub">appel entrant…</p></div>`;
+      flo.appendChild(call);
+      setTimeout(() => {
+        const sub = call.querySelector(".flo-call-sub");
+        if (sub) sub.textContent = "Flo ne décroche pas.";
+      }, 1500);
+      setTimeout(() => call.remove(), 3200);
+      playTone(880, 0.12, "square", 0.04);
+      setTimeout(() => playTone(660, 0.12, "square", 0.04), 180);
+      showToast("☎️ Edgar appelle Flo. Sa main tremble.");
+    }
+
+    // --- Adrian : mode surveillance (réticule qui suit le curseur + transcriptions)
+    const ADRIAN_LOG = [
+      "SIGNAL CAPTÉ — BANDE 4",
+      "SUJET : ADRIAN F. — COUVERTURE : MAINTENANCE",
+      "[ÉCOUTE] « ...le local technique est vide... »",
+      "[ÉCOUTE] « ...personne ne regarde l'agent d'entretien... »",
+      "[ALERTE] OBSERVATEUR DÉTECTÉ",
+      "[ÉCOUTE] « ...on vous voit aussi, vous savez. »",
+      "TRANSCRIPTION : [DONNÉES EFFACÉES]",
+      "NIVEAU D'ACCÈS : INSUFFISANT",
+      "[ÉCOUTE] « ...le balai n'a jamais servi. »"
+    ];
+    const adrianSurv = { on: false, handler: null, timer: null, stop: null, card: null };
+
+    function stopAdrianSurv() {
+      if (adrianSurv.card && adrianSurv.handler) adrianSurv.card.removeEventListener("mousemove", adrianSurv.handler);
+      clearInterval(adrianSurv.timer);
+      clearTimeout(adrianSurv.stop);
+      document.querySelectorAll(".adrian-surv").forEach(e => e.remove());
+      adrianSurv.on = false;
+      adrianSurv.handler = null;
+    }
+
+    function adrianSurveillance() {
+      const card = getCard("adrian");
+      if (!card) return;
+      if (adrianSurv.on) {
+        stopAdrianSurv();
+        return;
+      }
+      adrianSurv.on = true;
+      adrianSurv.card = card;
+      const ov = document.createElement("div");
+      ov.className = "adrian-surv";
+      ov.innerHTML = `
+        <div class="adrian-surv-rec"><b>●</b> REC <span class="adrian-surv-time">00:00</span></div>
+        <svg class="adrian-reticle" viewBox="0 0 80 80" width="70" height="70">
+          <circle cx="40" cy="40" r="26" fill="none" stroke="#4cff7a" stroke-width="1.5"/>
+          <path d="M40 6 V22 M40 58 V74 M6 40 H22 M58 40 H74" stroke="#4cff7a" stroke-width="1.5"/>
+          <circle cx="40" cy="40" r="2" fill="#4cff7a"/>
+        </svg>
+        <div class="adrian-surv-log"></div>`;
+      card.appendChild(ov);
+      const ret = ov.querySelector(".adrian-reticle");
+      const log = ov.querySelector(".adrian-surv-log");
+      const timeEl = ov.querySelector(".adrian-surv-time");
+      adrianSurv.handler = (e) => {
+        const r = card.getBoundingClientRect();
+        ret.style.left = `${e.clientX - r.left - 35}px`;
+        ret.style.top = `${e.clientY - r.top - 35}px`;
+      };
+      card.addEventListener("mousemove", adrianSurv.handler);
+      let n = 0;
+      const t0 = performance.now();
+      adrianSurv.timer = setInterval(() => {
+        const p = document.createElement("p");
+        p.textContent = ADRIAN_LOG[n % ADRIAN_LOG.length];
+        n++;
+        log.appendChild(p);
+        while (log.children.length > 6) log.removeChild(log.firstChild);
+        const sec = Math.floor((performance.now() - t0) / 1000);
+        timeEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      }, 650);
+      adrianSurv.stop = setTimeout(stopAdrianSurv, 14000);
+      showToast("🕶️ Surveillance activée.");
+    }
+
     // Vesper : un petit funambule suit le curseur sur la corde, et tombe si on va trop vite
     const vesperWalker = { card: null, svg: null, el: null, lean: null, cry: null, x: 150, tx: 150, y: 0, state: "walk", vx: 0, vy: 0, rot: 0, spin: 0, raf: null, last: 0, respawn: null };
 
@@ -2545,15 +3018,26 @@
       if (!w.el) return;
       const dt = Math.min(0.05, (now - w.last) / 1000);
       w.last = now;
-      if (w.state === "walk") {
+      if (w.state === "walk" || w.state === "flip") {
         const dx = w.tx - w.x;
         w.x += dx * Math.min(1, dt * 7);
         const vel = dx * 7;
         const lean = Math.max(-16, Math.min(16, vel * 0.05)) + Math.sin(now / 210) * 2.2;
         const bob = Math.abs(Math.sin(now / 95)) * Math.min(1, Math.abs(vel) / 60) * 2;
-        w.y = ropeYAt(w.x) - 2.6 - bob;
+        let jump = 0;
+        let flipRot = null;
+        if (w.state === "flip") {
+          const p = (now - w.flipT0) / 950;
+          if (p >= 1) {
+            w.state = "walk";
+          } else {
+            jump = Math.sin(p * Math.PI) * 48;
+            flipRot = p * 360;
+          }
+        }
+        w.y = ropeYAt(w.x) - 2.6 - bob - jump;
         w.el.setAttribute("transform", `translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})`);
-        w.lean.setAttribute("transform", `rotate(${lean.toFixed(1)})`);
+        w.lean.setAttribute("transform", flipRot !== null ? `rotate(${flipRot.toFixed(1)} 0 -16)` : `rotate(${lean.toFixed(1)})`);
       } else if (w.state === "fall") {
         w.vy += 560 * dt;
         w.y += w.vy * dt;
